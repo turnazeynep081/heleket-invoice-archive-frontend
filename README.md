@@ -7,6 +7,19 @@ here so the payment interface can be read as source instead of only used.
 all styles, the invoice application and the wallet-connect transport inlined,
 icons as data URIs. There is no build step; what is here is what the host returns.
 
+## Integrity
+
+`sha256(deploy/index.html)` = `b866e4d6a99a44550b1c13fbf6e5efe07d0e5d7fbf24f984304a47319ba96f3a`
+
+Compare it against the served document:
+
+```
+curl -sS https://heleket-invoice-archive.net/ | sha256sum
+```
+
+Equal hashes mean the file here is byte-for-byte the one the host returns; a
+difference means the host was updated past this commit.
+
 ## What the page does
 
 - Read: the landing renders the archived build (v2.4.1, deployed 14 November 2023)
