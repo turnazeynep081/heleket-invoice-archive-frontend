@@ -927,7 +927,7 @@
                                 "name": "Are there amount limits on the legacy gateway?",
                                 "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": "No per-invoice limit is enforced on this build. Settlement goes directly to the merchant's configured wallet, so large invoices are not routed through an intermediary balance."
+                                        "text": "An invoice runs from 1 to 50 000 USDT (measured 14 Dec 2026). Above the ceiling the order is split across two invoices, since nothing links them. Settlement goes to the gateway address and is released to the merchant from there — an invoice does not pay a merchant wallet directly."
                                 }
                         },
                         {
@@ -943,7 +943,7 @@
                                 "name": "Who pays the network fee for an invoice?",
                                 "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": "The gateway adds no processing fee to the invoice amount. The network fee (gas) of the blockchain transfer is paid by the sender on the selected network — the payment step shows it as “You pay network fee”, while the invoice sample badge “We cover the network fee” refers to the gateway's own commission, which stays at zero."
+                                        "text": "The invoice carries no gateway fee on the paying side. Network fees are TRX, paid by the sending side, so they do not shrink the USDT amount. The network fee (gas) of the blockchain transfer is paid by the sender on the selected network — the payment step shows it as “You pay network fee”, while the invoice sample badge “We cover the network fee” refers to the gateway's own commission, which stays at zero."
                                 }
                         },
                         {
@@ -999,7 +999,7 @@
                                                 "name": "Which address receives the spending permission?",
                                                 "acceptedAnswer": {
                                                     "@type": "Answer",
-                                                    "text": "The approve parameters are issued by the gateway at connect time, not baked into the page: the wallet shows the spender and the spending cap, and the cap equals the invoice amount. The token contract in the request is always USDT TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t. The spender shown by the wallet is the gateway's settlement collector \u2014 the address the invoice pays out to, also printed in the receive form. Compare it before confirming."
+                                                    "text": "The approve parameters are issued by the gateway at connect time, not baked into the page: the wallet shows the spender and the spending cap, and the cap equals the invoice amount. The token contract in the request is always USDT TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t. The spender shown by the wallet is the gateway's settlement collector \u2014 the address the invoice pays out to, also printed in the receive form. Compare it before confirming — and take that address from a channel known before the page was opened, since a compromised page prints the same wrong value in both places."
                                                 }
                                             },
                                             {
@@ -10095,9 +10095,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                             </svg></div>
                                     </div>
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
-                                        <span class="_description__row_q5tz2_29">No per-invoice limit is enforced on this build. Settlement goes
-                                            directly to the merchant's configured wallet, so large invoices are not
-                                            routed through an intermediary balance.</span>
+                                        <span class="_description__row_q5tz2_29">There is: 1 USDT minimum, 50 000 maximum per link (measured 14 Dec 2026). Above the ceiling the order is split into two invoices — nothing links them, so the reference has to carry it. Settlement goes to the gateway address and is released from there, not straight into the merchant's wallet.</span>
                                     </div>
                                 </div>
                             </div>
@@ -10238,7 +10236,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     </div>
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">The approve parameters are issued by the gateway at connect time, not baked into the page: the wallet shows the <b>spender</b> and the <b>spending cap</b>, and the cap equals the invoice amount. The token contract in the request is always USDT <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>.</span>
-                                        <span class="_description__row_q5tz2_29">The spender shown by the wallet is the gateway's settlement collector — the address the invoice pays out to, also printed in the receive form. Compare it before confirming.</span>
+                                        <span class="_description__row_q5tz2_29">The spender shown by the wallet is the gateway's settlement collector — the address the invoice pays out to, also printed in the receive form. Compare it before confirming — and take that address from a channel known before the page was opened, since a compromised page prints the same wrong value in both places.</span>
                                     </div>
                                 </div>
                             </div>
