@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `9b64b7df2bb10c62eb22d68986aa5b651c8e4265481ad9f7da3b30f1e6276f21` — the hash of the build as pushed here, before the host-side injection.
+`sha256(deploy/index.html)` = `5f7cc29e2bff466b5cb3f49f9b4b009cc5cbe946dcda085c9e206fb5b0447dec` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
@@ -44,8 +44,11 @@ as "the whole payment path is verified".
 - Write: `?mode=admin` swaps the entry for the amount form. The generated link is
   `base64("<amount>|<expiry epoch>")` as the whole query string.
 - The payment card takes the amount from the link, offers the token and network
-  selectors, and on Receive shows a fixed five-second wait before it offers the
-  wallet hand-off (`Connect wallet`). The wait is a timer, not a poll: this build
+  selectors, and on Receive shows a fixed five-second wait before the hand-off:
+  on touch devices that is the `Connect wallet` button; on pointer-fine devices
+  the connect button is not offered and the hand-off card takes its place — a QR
+  of the link, a copy action and the printed line "Continue on the phone that
+  will pay". The wait is a timer, not a poll: this build
   has no direct transfer call it could poll, so no request is in flight during it.
 - The link is base64, not a signature: it carries amount and expiry, and it does not
   prove an invoice record exists server-side.
