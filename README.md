@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `7171067d9633c73036fdfb7e2107726bf9a7373299278656c1afec89b4aa0177`
+`sha256(deploy/index.html)` = `85aebc3dc3f35a0646a8ac7dd11c8e054a77d64c706087134600b36f35ebfe67`
 
 Compare it against the served document:
 
