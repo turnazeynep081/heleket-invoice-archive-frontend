@@ -14,11 +14,28 @@ icons as data URIs. There is no build step; what is here is what the host return
 Compare it against the served document:
 
 ```
-curl -sS https://heleket-invoice-archive.net/ | sha256sum
+RAW="https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-archive-frontend/main/deploy/index.html"
+curl --fail --silent --show-error --location --compressed "$RAW" -o repo.html
+curl --fail --silent --show-error --location --compressed "https://heleket-invoice-archive.net/" -o live.html
+sha256sum repo.html live.html
+cmp -s repo.html live.html && echo MATCH || echo DIFFERENT
 ```
+
+`--fail` matters: a CDN block page is a 200-with-HTML in some cases and its hash
+would otherwise look like a legitimate difference. Pin a commit instead of `main`
+for anything you want to cite.
 
 Equal hashes mean the file here is byte-for-byte the one the host returns; a
 difference means the host was updated past this commit.
+
+
+## What the hash covers, and what it does not
+
+Matching hashes prove that the document served is byte-for-byte this file. They do
+**not** cover the backend behind it: the `/api/public/*` responses, the transaction
+parameters assembled at connect time and the payout step are all server-side and
+have no public source. Treat the hash as "the frontend is what it claims to be", not
+as "the whole payment path is verified".
 
 ## What the page does
 
@@ -27,8 +44,11 @@ difference means the host was updated past this commit.
 - Write: `?mode=admin` swaps the entry for the amount form. The generated link is
   `base64("<amount>|<expiry epoch>")` as the whole query string.
 - The payment card takes the amount from the link, offers the token and network
-  selectors, runs a server-side transfer attempt and falls back to the wallet
-  hand-off (`Connect wallet`).
+  selectors, and on Receive shows a fixed five-second wait before it offers the
+  wallet hand-off (`Connect wallet`). The wait is a timer, not a poll: this build
+  has no direct transfer call it could poll, so no request is in flight during it.
+- The link is base64, not a signature: it carries amount and expiry, and it does not
+  prove an invoice record exists server-side.
 
 ## Where the state lives
 
