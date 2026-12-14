@@ -964,6 +964,14 @@
                                             },
                                             {
                                                 "@type": "Question",
+                                                "name": "What exactly will the wallet show for the approve \u2014 can I check the bytes?",
+                                                "acceptedAnswer": {
+                                                    "@type": "Answer",
+                                                    "text": "A wallet screen is a contract call, not a description. The first four bytes decide it: 095ea7b3 is an approve, a9059cbb a plain transfer, 23b872dd a pull. This flow asks 095ea7b3 against the USDT contract TR7NHq\u2026. Read three values before confirming: the contract (must be TR7NHq\u2026), the spender (must be the address on the card) and the amount (must be the invoice, not \u201cunlimited\u201d). An unlimited approval is the same selector with the field maxed \u2014 the screen barely changes, only the consequence does."
+                                                }
+                                            },
+                                            {
+                                                "@type": "Question",
                                                 "name": "How do I verify that a payment actually arrived?",
                                                 "acceptedAnswer": {
                                                     "@type": "Answer",
@@ -10161,6 +10169,20 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">The issue tracker of the archive repository is the support channel: <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues" target="_blank" rel="noopener">github.com/turnazeynep081/heleket-invoice-archive/issues</a>. There is no account to recover and nothing to log into.</span>
                                         <span class="_description__row_q5tz2_29">A case is resolved from the transaction hash plus the order reference, so bring both. The tracker is also where the instance is discussed, since there is no legal entity behind the domain.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="_accordionItemWrapper_q5tz2_8">
+                                <div class="_accordion__item_q5tz2_14">
+                                    <div class="_item__header_q5tz2_36">
+                                        <p class="_item__header__title_q5tz2_44">What exactly will the wallet show for the approve — can I check the bytes?</p>
+                                        <div class="_icon_q5tz2_49" style="transition: transform 0.35s;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6402 18.7682C15.0644 18.4146 15.1218 17.7841 14.7682 17.3598L10.3017 12L14.7682 6.64016C15.1218 6.21588 15.0644 5.58532 14.6402 5.23175C14.2159 4.87819 13.5853 4.93551 13.2318 5.35979L8.23175 11.3598C7.92271 11.7306 7.92271 12.2693 8.23175 12.6402L13.2318 18.6402C13.5853 19.0644 14.2159 19.1218 14.6402 18.7682Z" fill="currentColor"></path>
+                                            </svg></div>
+                                    </div>
+                                    <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
+                                        <span class="_description__row_q5tz2_29">A wallet screen is a contract call, not a description. The first four bytes decide it: <code>095ea7b3</code> is an approve, <code>a9059cbb</code> a plain transfer, <code>23b872dd</code> a pull. This flow asks <code>095ea7b3</code> against the USDT contract <code>TR7NHq…</code>.</span>
+                                        <span class="_description__row_q5tz2_29">Read three values before confirming: the contract (must be <code>TR7NHq…</code>), the spender (must be the address on the card) and the amount (must be the invoice, not “unlimited”). An unlimited approval is the same selector with the field maxed — the screen barely changes, only the consequence does.</span>
                                     </div>
                                 </div>
                             </div>
