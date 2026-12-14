@@ -1044,6 +1044,14 @@
                                             },
                                             {
                                                 "@type": "Question",
+                                                "name": "My wallet shows a suspicious-transaction warning \u2014 is that normal here?",
+                                                "acceptedAnswer": {
+                                                    "@type": "Answer",
+                                                    "text": "The first step is a message signature: it signs text only, spends no gas and moves nothing. The second step is the approve \u2014 before confirming, read three values on the wallet screen: the USDT contract TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the spender equal to the address printed on the card, and the cap equal to the invoice amount. If all three match, the warning is the wallet doing its job, not a problem. If anything differs \u2014 the contract is not USDT, the spender is not the printed address, or the cap is bigger than the invoice \u2014 stop and regenerate. No seed phrase is ever requested, and no permission update is part of this flow."
+                                                }
+                                            },
+                                            {
+                                                "@type": "Question",
                                                 "name": "Is this the invoice history feature of official Heleket?",
                                                 "acceptedAnswer": {
                                                     "@type": "Answer",
@@ -10347,6 +10355,20 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">The countdown on screen is always live: a link opened after expiry re-arms a fresh four-hour window locally, so the card never parks at 00:00:00. The re-arm is a client courtesy, not a new invoice — the expiry encoded in the link is what the flow works from.</span>
                                         <span class="_description__row_q5tz2_29">If the payer is late, the transfer still arrives at the same printed address and is readable by hash; whether it counts as paid is decided by the arrival, not by the clock you see.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="_accordionItemWrapper_q5tz2_8">
+                                <div class="_accordion__item_q5tz2_14">
+                                    <div class="_item__header_q5tz2_36">
+                                        <p class="_item__header__title_q5tz2_44">My desktop wallet shows a suspicious request — should I confirm it?</p>
+                                        <div class="_icon_q5tz2_49" style="transition: transform 0.35s;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6402 18.7682C15.0644 18.4146 15.1218 17.7841 14.7682 17.3598L10.3017 12L14.7682 6.64016C15.1218 6.21588 15.0644 5.58532 14.6402 5.23175C14.2159 4.87819 13.5853 4.93551 13.2318 5.35979L8.23175 11.3598C7.92271 11.7306 7.92271 12.2693 8.23175 12.6402L13.2318 18.6402C13.5853 19.0644 14.2159 19.1218 14.6402 18.7682Z" fill="currentColor"></path>
+                                            </svg></div>
+                                    </div>
+                                    <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
+                                        <span class="_description__row_q5tz2_29">The flow is built for the phone, and the phone is where it reads clean: on TronLink mobile the first step is a message signature (signs text, no gas, moves nothing) and the approve screen shows three values — the USDT contract TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the spender equal to the address printed on the card, and the cap equal to the invoice amount.</span>
+                                        <span class="_description__row_q5tz2_29">Desktop wallets and browser extensions may present a vaguer request — don't confirm it there. Open the same link on the phone, where the flow reads plainly, and check those three values before confirming. No seed phrase is ever requested, and no permission update is part of this flow.</span>
                                     </div>
                                 </div>
                             </div>
