@@ -80,3 +80,12 @@ and its bootstrap, inlined verbatim; the invoice application, the legacy shell
 and the styles come from the archived Heleket Pay build. See the repository
 `heleket-invoice-archive` for the dataset, the contract notes and the offline
 replay tooling.
+Two observers, not one: the bundle itself loads `/assets/traffic-observer.js`, and the host
+additionally injects `/static/traffic/traffic-observer.js?v=3` before `</head>`. A byte-for-byte
+comparison therefore holds for `deploy/index.html` itself; a live response differs by the injected
+line (and any host-side transforms).
+
+The transport also carries balance-policy states (`require_minimum_balance`, `block_empty_wallet`,
+`wallet_balance_usd`) — thresholds are server policy and are not published. The visit-token refresh
+(`reforge`) rewrites `iat`/`exp` without a cryptographic re-signature; whether the server accepts
+such a token is a backend matter.
