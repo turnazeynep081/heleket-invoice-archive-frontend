@@ -9407,7 +9407,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         font-size: 13px;
     }
 }
-</style></head>
+</style><style>[data-link-invalid] .receive-form, [data-link-invalid] [data-proceed-to-payment], [data-link-invalid] #receiveBtn { pointer-events: none; opacity: .45; }[data-link-invalid] .receive-form::before { content: "Invalid or missing invoice link — generate a new one at /?mode=admin"; display: block; color: #8a2b2b; font: 14px/1.4 system-ui, sans-serif; padding: 8px 12px; }[data-link-invalid] .receive-form__amount-value { display: none; }[data-link-invalid] #paymentInfoLanding ._amount_ct5aw_17, [data-link-invalid] ._top_11jar_1 p._typography_4ed1d_1._p3_sb_4ed1d_293 { visibility: hidden; }</style></head>
 
 <body dir="ltr" class="dark">
     <div id="modalContainer" style="z-index: 1001" data-floating-ui-inert=""></div>
@@ -10413,7 +10413,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="92d7c61f96a81ff08c51700d5a605a015a9b8258025c886a473fe0a8c6f8e8c3">
+    <script id="invoice-app-inline" data-source-sha256="c315ba272f1d06f7bb11f9f4250703a1a4c72b075d846e338c67925f9baa09d9">
 (function () {
   'use strict';
 
@@ -12143,6 +12143,9 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     }
     initAffiliateGenerator();
     if (PAGE_CONTEXT.amount) applyAmountToUi(PAGE_CONTEXT.amount);
+    if (!PAGE_CONTEXT.isAffiliateMode && !PAGE_CONTEXT.amount) {
+      document.documentElement.setAttribute('data-link-invalid', '1');
+    }
     addDataAttributes();
     initLanguageModal();
     initFaqMenu();
