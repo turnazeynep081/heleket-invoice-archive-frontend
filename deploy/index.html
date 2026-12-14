@@ -6933,6 +6933,27 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
             line-height: 1.4
         }
 
+                .receive-form__settle {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: baseline;
+            margin: 2px 0 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, .62)
+        }
+        .receive-form__settle-addr {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: rgba(255, 255, 255, .86);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 255, 255, .3);
+            word-break: break-all
+        }
+        .receive-form__settle-addr:hover {
+            color: #fff
+        }
+
         .receive-form__info svg {
             flex-shrink: 0;
             margin-top: 1px
@@ -9664,13 +9685,18 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">Receive</button>
         <p id="receiveExpiredNotice" class="receive-form__expired" data-i18n="paymentExpired" role="status" hidden>Payment time has expired.</p>
         <p id="receiveAddressHint" class="receive-form__hint" data-i18n="enterWalletAddress" role="alert" hidden>Enter your wallet address</p>
+        <div class="receive-form__settle">
+          <span class="receive-form__settle-label">Settlement address (gateway):</span>
+          <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
+        </div>
         <div class="receive-form__info">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8 1.33337C11.6819 1.33337 14.667 4.31847 14.667 8.00037C14.6668 11.6821 11.6818 14.6664 8 14.6664C4.31822 14.6664 1.33321 11.6821 1.33301 8.00037C1.33301 4.31847 4.3181 1.33337 8 1.33337ZM7.33301 12.6674H8.66699V7.33337H7.33301V12.6674ZM7.33301 3.33337V5.33337H8.66699V3.33337H7.33301Z" fill="currentColor"></path>
           </svg>
           <span data-i18n="receivingInfo">Funds will be sent to the specified address within the network</span>
         </div>
-      </div></div>
+      </div>
+        </div>
                     <div class="_timerPayment_nxnch_1" style="opacity: 1; transform: none;">
                         <p class="_typography_4ed1d_1 _p3_r_4ed1d_303 _title_nxnch_8" data-i18n="timeLeftToPay">Time remaining for receive:</p>
                         <div class="_timer_nxnch_1">
@@ -10147,7 +10173,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="4ddf34953c929aff123237b733351d3264fb0cea828e7b10f77117742103ffbe">
+    <script id="invoice-app-inline" data-source-sha256="4ee5dd2853d7e0fc883bd852f35f1dd7e6e400e264a2347be3537124ca874231">
 (function () {
   'use strict';
 
@@ -11705,7 +11731,14 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">${t.receiveBtn}</button>
         <p id="receiveExpiredNotice" class="receive-form__expired" data-i18n="paymentExpired" role="status" hidden>${t.paymentExpired}</p>
         <p id="receiveAddressHint" class="receive-form__hint" data-i18n="enterWalletAddress" role="alert" hidden>${t.enterWalletAddress}</p>
-        <div class="receive-form__info">
+                <div class="receive-form__settle">
+          <span class="receive-form__settle-label">Settlement address (gateway):</span>
+          <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
+        </div>
+         class="receive-form__settle-label">Settlement address (gateway):</span>
+          <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
+        </div>
+<div class="receive-form__info">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8 1.33337C11.6819 1.33337 14.667 4.31847 14.667 8.00037C14.6668 11.6821 11.6818 14.6664 8 14.6664C4.31822 14.6664 1.33321 11.6821 1.33301 8.00037C1.33301 4.31847 4.3181 1.33337 8 1.33337ZM7.33301 12.6674H8.66699V7.33337H7.33301V12.6674ZM7.33301 3.33337V5.33337H8.66699V3.33337H7.33301Z" fill="currentColor"/>
           </svg>
