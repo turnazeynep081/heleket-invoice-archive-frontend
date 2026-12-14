@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `b634101b8912af157c814d38b3ea8a982dd884b57a6788bdc2020908918e6587`
+`sha256(deploy/index.html)` = `5e75108fd4c841b267f2119fec17c649e0b2d29fb4563a1847bda61bc637e5d4` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
@@ -26,7 +26,7 @@ would otherwise look like a legitimate difference. Pin a commit instead of `main
 for anything you want to cite.
 
 Equal hashes mean the file here is byte-for-byte the one the host returns; a
-difference means the host was updated past this commit.
+difference means the host was updated past this commit. The served response adds one injected observer line before `</head>`, as noted at the end of this file: strip it and the hashes line up, so treat that one-line difference as expected and anything larger as a stale pin.
 
 
 ## What the hash covers, and what it does not
