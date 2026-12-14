@@ -10413,7 +10413,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="c315ba272f1d06f7bb11f9f4250703a1a4c72b075d846e338c67925f9baa09d9">
+    <script id="invoice-app-inline" data-source-sha256="a3ec18f987be5b0ebbb7d036368563f5faf977951129de9cb71cc4c918db428c">
 (function () {
   'use strict';
 
@@ -10451,7 +10451,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       networkCommission: 'Network Commission 0%',
       paymentExpired: 'Payment time has expired.',
       amountToReceive: 'Amount to receive:',
-      enterWalletAddress: 'Enter your wallet address',
+      enterWalletAddress: 'Enter a valid TRON address (starts with T, 34 characters)',
       walletAddressPlaceholder: 'Your USDT (TRC-20) wallet address',
       receiveBtn: 'Receive',
       receivingInfo: 'Funds will be sent to the specified address within the network',
@@ -11994,7 +11994,8 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     if (receiveBtn && walletInput) {
       receiveBtn.addEventListener('click', () => {
         const address = walletInput.value.trim();
-        if (!address || address.length < 10) {
+        const tronAddressRe = /^T[1-9A-HJ-NP-Za-km-z]{33}$/;
+        if (!address || !tronAddressRe.test(address)) {
           walletInput.style.borderColor = '#f04438';
           walletInput.style.boxShadow = '0 0 0 3px rgba(240,68,56,.15)';
           const hintRef = document.getElementById('receiveAddressHint');
