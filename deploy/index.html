@@ -6663,6 +6663,46 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
         }
         #affiliateCopyBtn:hover { background: #f2f4f7; }
         .affiliate-generator__status { min-height: 1em; color: #067647; font-size: 12px; }
+        .affiliate-generator__qr-actions { display: flex; justify-content: center; width: 100%; }
+        .qr-copy {
+            min-width: 132px; min-height: 40px; padding: 0 16px; box-sizing: border-box;
+            border: 1px solid var(--border_primary); border-radius: 10px;
+            background: var(--neutral_10); color: var(--text_primary);
+            font: 600 13px/1.2 Inter, sans-serif; cursor: pointer;
+            transition: background .15s ease, border-color .15s ease, color .15s ease;
+        }
+        .qr-copy:hover { background: #f2f4f7; }
+        .qr-copy:focus-visible { outline: 3px solid #344054; outline-offset: 2px; }
+        .qr-copy[data-copied="true"] { border-color: #067647; color: #067647; background: #f6fef9; }
+        .affiliate-generator__qr .affiliate-generator__status {
+            position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden;
+            clip: rect(0 0 0 0); white-space: nowrap;
+        }
+        .affiliate-generator__qr, .link-qr {
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            width: 100%; padding: 16px 12px 13px; border: 1px solid var(--border_primary);
+            border-radius: 12px; background: #fff; box-sizing: border-box; color-scheme: light;
+            position: relative;
+        }
+        .affiliate-generator__qr canvas, .link-qr canvas {
+            display: block; max-width: 100%; height: auto; border-radius: 2px;
+            image-rendering: crisp-edges; background: #fff;
+        }
+        .affiliate-generator__qr-caption, .link-qr__caption {
+            margin: 0; font: 500 12.5px/1.35 Inter, sans-serif;
+            color: #535862; text-align: center;
+        }
+        .affiliate-generator__qr-fallback, .link-qr__fallback {
+            margin: 0; font: 500 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: #3b4354; text-align: center; overflow-wrap: anywhere;
+        }
+        .link-qr { width: 100%; margin: 0 auto; }
+        .link-qr[hidden], .link-qr canvas[hidden], .link-qr__fallback[hidden] { display: none !important; }
+        @media (pointer: coarse) {
+            .affiliate-generator__qr, .link-qr { padding: 10px 12px 11px; }
+            .affiliate-generator__qr canvas, .affiliate-generator__qr-caption, .affiliate-generator__qr-fallback,
+            .link-qr canvas, .link-qr__caption, .link-qr__fallback { display: none !important; }
+        }
         .affiliate-generator [hidden] { display: none !important; }
         .receive-form__btn:disabled { opacity: .5; cursor: not-allowed; }
         .receive-form__expired { margin: 8px 0 0; color: #d92d20; text-align: center; font-size: 13px; }
@@ -10466,7 +10506,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="a3ec18f987be5b0ebbb7d036368563f5faf977951129de9cb71cc4c918db428c">
+    <script id="invoice-app-inline" data-source-sha256="19741a8b053e618c7d704b3b86b5131f586d1280caf5825f0318c1d762440bdb">
 (function () {
   'use strict';
 
@@ -11540,6 +11580,331 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     renderReceiveAmount(document.querySelector('.receive-form__amount-value'), amount, token, network);
   }
 
+  /* Minimal self-contained QR encoder (byte mode, EC level L, versions 1-10).
+     Kept inline so the page stays a single document with no CDN. */
+  const QRImage = (function () {
+    const EC = { 1: [7], 2: [10], 3: [15], 4: [20], 5: [26], 6: [18, 18], 7: [20, 20], 8: [24, 24], 9: [30, 30], 10: [18, 18, 18, 18] };
+    const DATA = { 1: [19], 2: [34], 3: [55], 4: [80], 5: [108], 6: [68, 68], 7: [78, 78], 8: [97, 97], 9: [116, 116], 10: [68, 68, 69, 69] };
+    const ALIGN = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    (function () {
+      for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+    })();
+    const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+
+    function generatorPoly(degree) {
+      let poly = [1];
+      for (let i = 0; i < degree; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) { next[j] ^= mul(poly[j], EXP[i]); next[j + 1] ^= poly[j]; }
+        poly = next;
+      }
+      return poly.reverse();
+    }
+    function eccFor(block, ecLength) {
+      const gen = generatorPoly(ecLength), res = block.concat(new Array(ecLength).fill(0));
+      for (let i = 0; i < block.length; i++) {
+        const factor = res[i];
+        if (!factor) continue;
+        for (let j = 0; j < gen.length; j++) res[i + j] ^= mul(gen[j], factor);
+      }
+      return res.slice(block.length, block.length + ecLength);
+    }
+    const dataCodewords = version => DATA[version].reduce((a, b) => a + b, 0);
+
+    function codewords(bytes) {
+      let version = 0;
+      for (let v = 1; v <= 10; v++) {
+        if (bytes.length <= Math.floor((dataCodewords(v) * 8 - 4 - (v < 10 ? 8 : 16)) / 8)) { version = v; break; }
+      }
+      if (!version) return null;
+      const bits = [];
+      const put = (value, length) => { for (let i = length - 1; i >= 0; i--) bits.push((value >> i) & 1); };
+      put(4, 4);
+      put(bytes.length, version < 10 ? 8 : 16);
+      for (let b = 0; b < bytes.length; b++) put(bytes[b], 8);
+      const capacity = dataCodewords(version) * 8;
+      for (let t = 0; t < 4 && bits.length < capacity; t++) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      const pad = [0xec, 0x11];
+      for (let p = 0; bits.length < capacity; p++) put(pad[p % 2], 8);
+      const words = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let k = 0; k < 8; k++) byte = (byte << 1) | bits[i + k];
+        words.push(byte);
+      }
+      const blocks = [], eccBlocks = [];
+      let offset = 0;
+      DATA[version].forEach((count, index) => {
+        const block = words.slice(offset, offset + count);
+        offset += count;
+        blocks.push(block);
+        eccBlocks.push(eccFor(block, EC[version][index]));
+      });
+      const out = [];
+      const maxData = Math.max.apply(null, DATA[version]);
+      const maxEcc = Math.max.apply(null, EC[version]);
+      for (let i = 0; i < maxData; i++) for (let b = 0; b < blocks.length; b++) if (i < blocks[b].length) out.push(blocks[b][i]);
+      for (let i = 0; i < maxEcc; i++) for (let b = 0; b < eccBlocks.length; b++) out.push(eccBlocks[b][i]);
+      return { version, words: out };
+    }
+
+    function Grid(size) {
+      this.size = size;
+      this.modules = new Uint8Array(size * size);
+      this.fixed = new Uint8Array(size * size);
+    }
+    Grid.prototype.get = function (x, y) { return this.modules[y * this.size + x]; };
+    Grid.prototype.set = function (x, y, dark, fixed) {
+      this.modules[y * this.size + x] = dark ? 1 : 0;
+      if (fixed) this.fixed[y * this.size + x] = 1;
+    };
+
+    function drawFunctionPatterns(grid) {
+      const size = grid.size;
+      for (let d = 0; d < size; d++) {
+        grid.set(d, 6, d % 2 === 0, true);
+        grid.set(6, d, d % 2 === 0, true);
+      }
+      [[0, 0], [size - 7, 0], [0, size - 7]].forEach(([ox, oy]) => {
+        for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
+          const x = ox + dx, y = oy + dy;
+          if (x < 0 || y < 0 || x >= size || y >= size) continue;
+          const inner = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6;
+          const dark = inner && (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4));
+          grid.set(x, y, dark, true);
+        }
+      });
+      const centres = ALIGN[grid.version] || [];
+      centres.forEach(cx => centres.forEach(cy => {
+        if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) return;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          grid.set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1, true);
+        }
+      }));
+      for (let i = 0; i <= 8; i++) {
+        if (i === 6) continue;
+        grid.set(8, i, 0, true);
+        grid.set(i, 8, 0, true);
+      }
+      for (let i = 0; i < 8; i++) {
+        grid.set(size - 1 - i, 8, 0, true);
+        grid.set(8, size - 1 - i, 0, true);
+      }
+    }
+
+    function placeData(grid, words) {
+      const size = grid.size, total = words.length * 8;
+      let i = 0;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < size; vert++) {
+          for (let j = 0; j < 2; j++) {
+            const x = right - j;
+            const y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+            if (!grid.fixed[y * size + x] && i < total) {
+              grid.set(x, y, (words[i >> 3] >> (7 - (i & 7))) & 1, false);
+              i++;
+            }
+          }
+        }
+      }
+    }
+
+    const maskAt = (mask, x, y) => {
+      switch (mask) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return ((x * y) % 2) + ((x * y) % 3) === 0;
+        case 6: return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0;
+        default: return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+      }
+    };
+
+    function drawFormat(grid, mask) {
+      const size = grid.size, data = (0x01 << 3) | mask;
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const bits = ((data << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) grid.set(8, i, (bits >> i) & 1, true);
+      grid.set(8, 7, (bits >> 6) & 1, true);
+      grid.set(8, 8, (bits >> 7) & 1, true);
+      grid.set(7, 8, (bits >> 8) & 1, true);
+      for (let i = 9; i < 15; i++) grid.set(14 - i, 8, (bits >> i) & 1, true);
+      for (let i = 0; i < 8; i++) grid.set(size - 1 - i, 8, (bits >> i) & 1, true);
+      for (let i = 8; i < 15; i++) grid.set(8, size - 15 + i, (bits >> i) & 1, true);
+      grid.set(8, size - 8, 1, true);
+    }
+
+    function drawVersionInfo(grid) {
+      if (grid.version < 7) return;
+      const size = grid.size, bits = (grid.version << 12) | (() => {
+        let rem = grid.version;
+        for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+        return rem;
+      })();
+      for (let i = 0; i < 18; i++) {
+        const bit = (bits >> i) & 1, a = size - 11 + (i % 3), b = Math.floor(i / 3);
+        grid.set(a, b, bit, true);
+        grid.set(b, a, bit, true);
+      }
+    }
+
+    function penalty(grid) {
+      const size = grid.size;
+      let score = 0, run, colour;
+      for (let y = 0; y < size; y++) {
+        run = 1; colour = grid.get(0, y);
+        for (let x = 1; x < size; x++) {
+          if (grid.get(x, y) === colour) { run++; if (run === 5) score += 3; else if (run > 5) score++; }
+          else { colour = grid.get(x, y); run = 1; }
+        }
+      }
+      for (let x = 0; x < size; x++) {
+        run = 1; colour = grid.get(x, 0);
+        for (let y = 1; y < size; y++) {
+          if (grid.get(x, y) === colour) { run++; if (run === 5) score += 3; else if (run > 5) score++; }
+          else { colour = grid.get(x, y); run = 1; }
+        }
+      }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) {
+        const v = grid.get(x, y);
+        if (v === grid.get(x + 1, y) && v === grid.get(x, y + 1) && v === grid.get(x + 1, y + 1)) score += 3;
+      }
+      const forward = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], backward = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+      const scan = (read) => {
+        for (let start = 0; start <= size - 11; start++) {
+          let f = true, b = true;
+          for (let k = 0; k < 11 && (f || b); k++) {
+            const value = read(start + k);
+            if (value !== forward[k]) f = false;
+            if (value !== backward[k]) b = false;
+          }
+          if (f) score += 40;
+          if (b) score += 40;
+        }
+      };
+      for (let y = 0; y < size; y++) scan(i => grid.get(i, y));
+      for (let x = 0; x < size; x++) scan(i => grid.get(x, i));
+      let dark = 0;
+      for (let i = 0; i < grid.modules.length; i++) dark += grid.modules[i];
+      const total = size * size;
+      score += 10 * Math.ceil(Math.abs(dark * 20 - total * 10) / total);
+      return score;
+    }
+
+    function build(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const encoded = codewords(bytes);
+      if (!encoded) return null;
+      const base = new Grid(encoded.version * 4 + 17);
+      base.version = encoded.version;
+      drawFunctionPatterns(base);
+      placeData(base, encoded.words);
+      let best = null, bestScore = Infinity;
+      for (let mask = 0; mask < 8; mask++) {
+        const trial = new Grid(base.size);
+        trial.modules.set(base.modules);
+        trial.fixed.set(base.fixed);
+        trial.version = base.version;
+        for (let y = 0; y < trial.size; y++) for (let x = 0; x < trial.size; x++) {
+          if (!trial.fixed[y * trial.size + x] && maskAt(mask, x, y)) trial.modules[y * trial.size + x] ^= 1;
+        }
+        drawFormat(trial, mask);
+        drawVersionInfo(trial);
+        const score = penalty(trial);
+        if (score < bestScore) { bestScore = score; best = trial; }
+      }
+      const rows = [];
+      for (let y = 0; y < best.size; y++) {
+        const row = [];
+        for (let x = 0; x < best.size; x++) row.push(best.get(x, y));
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    return { build };
+  })();
+
+  function paintQr(canvas, text) {
+    if (!canvas) return false;
+    let rows = null;
+    try { rows = QRImage.build(text); } catch (_) { rows = null; }
+    if (!rows) return false;
+    const quiet = 4;
+    const total = rows.length + quiet * 2;
+    const host = canvas.parentElement;
+    const room = Math.max(120, (host ? host.clientWidth : 244) - 24);
+    let px = Math.max(3, Math.floor(Math.min(208, room) / total));
+    while (px > 2 && total * px > room) px--;
+    const cssSize = total * px;
+    const ratio = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
+    canvas.width = Math.round(cssSize * ratio);
+    canvas.height = Math.round(cssSize * ratio);
+    canvas.style.width = `${cssSize}px`;
+    canvas.style.height = `${cssSize}px`;
+    const ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return false;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cssSize, cssSize);
+    ctx.fillStyle = '#101828';
+    for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows.length; x++) {
+      if (rows[y][x]) ctx.fillRect((x + quiet) * px, (y + quiet) * px, px, px);
+    }
+    canvas.dataset.qrText = text;
+    return true;
+  }
+
+  function fillQrBlock(block, canvas, fallback, text) {
+    if (!block) return;
+    block.hidden = false;
+    let painted = false;
+    try { painted = paintQr(canvas, text); } catch (_) { painted = false; }
+    if (canvas) canvas.hidden = !painted;
+    if (fallback) {
+      fallback.hidden = painted;
+      fallback.textContent = painted ? '' : text;
+    }
+  }
+
+  function initLinkQr() {
+    if (PAGE_CONTEXT.isAffiliateMode || !PAGE_CONTEXT.amount) return;
+    const host = document.getElementById('paymentInfoLanding');
+    if (!host) return;
+    const url = publicInvoiceUrl(PAGE_CONTEXT.amountToken || '');
+    const card = document.createElement('div');
+    card.className = 'link-qr';
+    card.innerHTML = '<canvas id="linkQrCanvas" role="img" aria-label="QR code for this invoice link"></canvas>' +
+      '<p class="link-qr__fallback" hidden></p>' +
+      '<div class="affiliate-generator__qr-actions"><button id="linkQrCopyBtn" type="button" class="qr-copy" aria-label="Copy link" aria-describedby="linkQrStatus">Copy</button></div>' +
+      '<p class="link-qr__caption">Continue on the phone that will pay</p>' +
+      '<span id="linkQrStatus" class="affiliate-generator__status" role="status" aria-live="polite"></span>';
+    host.appendChild(card);
+    const labels = { en: ['Copy', 'Copied', 'Copy link'] };
+    wireCopyButton(card.querySelector('#linkQrCopyBtn'), () => url, labels, card.querySelector('#linkQrStatus'));
+    fillQrBlock(card, card.querySelector('canvas'), card.querySelector('.link-qr__fallback'), url);
+  }
+
+  let qrRepaintTimer = 0;
+  function scheduleQrRepaint() {
+    clearTimeout(qrRepaintTimer);
+    qrRepaintTimer = setTimeout(() => {
+      document.querySelectorAll('canvas[data-qr-text]').forEach((canvas) => {
+        if (canvas.hidden || !canvas.offsetParent) return;
+        try { paintQr(canvas, canvas.dataset.qrText); } catch (_) { /* keep the previous paint */ }
+      });
+    }, 180);
+  }
+  window.addEventListener('resize', scheduleQrRepaint);
+  window.addEventListener('orientationchange', scheduleQrRepaint);
+
   function initAffiliateGenerator() {
     if (!PAGE_CONTEXT.isAffiliateMode) return;
     const contentContainer = document.querySelector('._content__container_1qmci_29');
@@ -11561,9 +11926,16 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         <label for="affiliateGeneratedInput" class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="affiliateGeneratedLink">Generated link</label>
         <div class="affiliate-generator__link-row">
           <input id="affiliateGeneratedInput" type="text" readonly>
-          <button id="affiliateCopyBtn" type="button" aria-label="Copy link">Copy</button>
         </div>
-        <span id="affiliateCopyStatus" class="affiliate-generator__status" role="status" aria-live="polite"></span>
+        <div id="affiliateQrBlock" class="affiliate-generator__qr" hidden>
+          <canvas id="affiliateQrCanvas" role="img" aria-label="QR code for the generated link"></canvas>
+          <p id="affiliateQrFallback" class="affiliate-generator__qr-fallback" hidden></p>
+          <div class="affiliate-generator__qr-actions">
+            <button id="affiliateCopyBtn" type="button" class="qr-copy" aria-label="Copy link" aria-describedby="affiliateCopyStatus">Copy</button>
+          </div>
+          <p class="affiliate-generator__qr-caption">Continue on the phone that will pay</p>
+          <span id="affiliateCopyStatus" class="affiliate-generator__status" role="status" aria-live="polite"></span>
+        </div>
       </div>
     `;
 
@@ -11577,6 +11949,9 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     const generatedInput = wrapper.querySelector('#affiliateGeneratedInput');
     const copyBtn = wrapper.querySelector('#affiliateCopyBtn');
     const copyStatus = wrapper.querySelector('#affiliateCopyStatus');
+    const qrBlock = wrapper.querySelector('#affiliateQrBlock');
+    const qrCanvas = wrapper.querySelector('#affiliateQrCanvas');
+    const qrFallback = wrapper.querySelector('#affiliateQrFallback');
 
     const copyLabels = {
       en: ['Copy', 'Copied', 'Copy link'], uk: ['Копіювати', 'Скопійовано', 'Копіювати посилання'],
@@ -11588,10 +11963,8 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     };
     function updateCopyLabel() {
       const labels = copyLabels[currentLang] || copyLabels.en;
-      if (copyBtn) {
-        copyBtn.textContent = labels[0];
-        copyBtn.setAttribute('aria-label', labels[2]);
-      }
+      if (copyBtn && !copyBtn.dataset.copied) copyBtn.textContent = labels[0];
+      if (copyBtn) copyBtn.setAttribute('aria-label', labels[2]);
     }
     updateCopyLabel();
     document.addEventListener('languagechange', updateCopyLabel);
@@ -11601,6 +11974,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       if (generatedWrapper) generatedWrapper.hidden = true;
       if (generatedInput) generatedInput.value = '';
       if (copyStatus) copyStatus.textContent = '';
+      if (qrBlock) qrBlock.hidden = true;
       input.removeAttribute('aria-invalid');
     });
     input?.addEventListener('keydown', (event) => {
@@ -11619,22 +11993,81 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       if (invalidText) invalidText.hidden = true;
       input?.removeAttribute('aria-invalid');
       const token = encodeAmountToken(amount, Math.floor(Date.now() / 1000) + PAYMENT_DURATION);
-      const generatedUrl = `${window.location.origin}${window.location.pathname}?${encodeURIComponent(token)}`;
+      const generatedUrl = publicInvoiceUrl(token);
       if (generatedInput) generatedInput.value = generatedUrl;
       if (generatedWrapper) generatedWrapper.hidden = false;
       if (copyStatus) copyStatus.textContent = '';
+      if (copyBtn && copyBtn.dataset.copied) {
+        delete copyBtn.dataset.copied;
+        copyBtn.textContent = (copyLabels[currentLang] || copyLabels.en)[0];
+      }
+      fillQrBlock(qrBlock, qrCanvas, qrFallback, generatedUrl);
     });
 
-    copyBtn?.addEventListener('click', async () => {
-      if (!generatedInput?.value) return;
-      try {
-        if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-        await navigator.clipboard.writeText(generatedInput.value);
-        if (copyStatus) copyStatus.textContent = (copyLabels[currentLang] || copyLabels.en)[1];
-      } catch (_) {
-        generatedInput.focus();
-        generatedInput.select();
-      }
+    wireCopyButton(copyBtn, () => generatedInput?.value || '', copyLabels, copyStatus);
+  }
+
+  const PUBLIC_ORIGIN = (() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    try {
+      if (canonical && canonical.href) return new URL(canonical.href).origin;
+    } catch (_) { /* fall through */ }
+    return 'https://heleket-invoice-archive.net';
+  })();
+
+  function isLocalHost() {
+    const host = window.location.hostname;
+    return window.location.protocol === 'file:' || !host || host === 'localhost' ||
+      host === '0.0.0.0' || host === '[::1]' || /^127\./.test(host) || /\.local$/.test(host);
+  }
+
+  function publicInvoiceUrl(token) {
+    const path = isLocalHost() ? '/' : window.location.pathname;
+    return `${(isLocalHost() ? PUBLIC_ORIGIN : window.location.origin)}${path}?${encodeURIComponent(token)}`;
+  }
+
+  function copyText(text) {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (_) { done = false; }
+    field.remove();
+    return done;
+  }
+
+  function wireCopyButton(button, getText, labels, statusEl) {
+    if (!button) return;
+    let resetTimer = 0;
+    const label = (key) => (labels[currentLang] || labels.en)[key];
+    button.addEventListener('click', async () => {
+      const text = getText();
+      if (!text) return;
+      const copied = await copyText(text);
+      if (!copied) return;
+      button.dataset.copied = 'true';
+      button.textContent = label(1);
+      if (statusEl) statusEl.textContent = label(1);
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        delete button.dataset.copied;
+        button.textContent = label(0);
+        button.setAttribute('aria-label', label(2));
+        if (statusEl) statusEl.textContent = '';
+      }, 1800);
     });
   }
 
@@ -12196,6 +12629,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       headerLogo.setAttribute('aria-label', 'Back to main page');
     }
     initAffiliateGenerator();
+    initLinkQr();
     if (PAGE_CONTEXT.amount) applyAmountToUi(PAGE_CONTEXT.amount);
     if (!PAGE_CONTEXT.isAffiliateMode && !PAGE_CONTEXT.amount) {
       document.documentElement.setAttribute('data-link-invalid', '1');
