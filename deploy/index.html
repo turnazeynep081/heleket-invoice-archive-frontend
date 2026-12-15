@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
     <style type="text/css">
         :root {
             --toastify-color-light: #fff;
@@ -10625,7 +10626,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="4673c4a5dc53686a815e408645cc5ea187f9a906ddc29f8535cbbbf1ae9f5a4b">
+    <script id="invoice-app-inline" data-source-sha256="66d3e305d33d9704af7c690165f2b8794f34e0176aeb09059c8564c080aa995e">
 (function () {
   'use strict';
 
@@ -10633,8 +10634,8 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     exchangeEndTime: 'heleket_exchange_end',
     paymentEndTime: 'heleket_payment_end_4h',
     language: 'heleket_lang',
-    token: 'heleket_token',
-    network: 'heleket_network'
+    token: 'heleket_token_v2',
+    network: 'heleket_network_v2'
   };
 
   const PAYMENT_DURATION = 4 * 60 * 60;
@@ -11197,7 +11198,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
 
   let currentLang = localStorage.getItem(CACHE_KEYS.language) || 'en';
   let selectedToken = localStorage.getItem(CACHE_KEYS.token) || 'USDT';
-  let selectedNetwork = localStorage.getItem(CACHE_KEYS.network) || 'tron';
+  const SUPPORTED_NETWORK_IDS = NETWORKS.map(network => network.id);
+  const storedNetwork = localStorage.getItem(CACHE_KEYS.network);
+  const storedNetworkValid = storedNetwork !== null && SUPPORTED_NETWORK_IDS.indexOf(storedNetwork) !== -1;
+  let selectedNetwork = storedNetworkValid ? storedNetwork : 'tron';
+  if (storedNetwork !== null && !storedNetworkValid) {
+    localStorage.setItem(CACHE_KEYS.network, selectedNetwork);
+  }
 
   function getToken(symbol = selectedToken) {
     return TOKENS.find(token => token.symbol === symbol) || TOKENS[0];
