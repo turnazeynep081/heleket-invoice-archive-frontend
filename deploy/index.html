@@ -6796,6 +6796,9 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
             --c-surface: #FFFFFF; --c-surface-muted: #F9FAFB;
             --c-focus-ring: 0 0 0 3px var(--c-blue-ring);
             --c-shadow-soft: 0 1px 3px rgba(16, 24, 40, .08);
+            /* ---- d-motion: single motion dictionary (delight-spec §1) ---- */
+            --m-fast: 120ms; --m-base: 160ms; --m-reveal: 220ms;
+            --m-ease: cubic-bezier(.25, 0, 0, 1);
         }
         .receive-form__btn:focus-visible, .wallet-connect-btn:focus-visible {
             outline: 2px solid var(--c-blue); outline-offset: 2px; box-shadow: var(--c-focus-ring);
@@ -13336,6 +13339,371 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
+})();
+</script>
+<style id="d-delight-css">
+/* ---- Delight layer (prompts/delight-spec.md) — pure additive overlay.
+     Only opacity/transform (+ non-layout color/shadow); every new class is d-*;
+     prefers-reduced-motion kills each new effect; the classic flow stays byte-identical
+     when this block or the d-delight-runtime wrapper is removed. ---- */
+@keyframes d-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes d-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes d-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes d-sheet-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes d-menu-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes d-settle-shadow { from { box-shadow: 0 6px 20px rgba(16, 24, 40, .10); } to { box-shadow: var(--c-shadow-soft); } }
+.affiliate-generator__qr, .link-qr { box-shadow: var(--c-shadow-soft); }
+@keyframes d-settle-tone { from { } to { background: var(--c-surface-muted); border-color: var(--c-border-hairline); } }
+@keyframes d-dot-fill { to { background: var(--c-blue); opacity: 1; transform: scale(1.1); } }
+@keyframes d-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes d-flash-border { 0%, 55% { border-color: var(--c-blue); } 100% { border-color: var(--border_primary, #D5D7DA); } }
+/* M1 — Generate: instant tactile active, hover on the fast token */
+#affiliateGenerateBtn { transition: background var(--m-fast) var(--m-ease), transform 0ms; }
+/* M3 — Copy: tactile checkmark drawn by stroke, colors fade back on the fast token */
+.qr-copy { transition: background var(--m-fast) var(--m-ease), border-color var(--m-fast) var(--m-ease), color var(--m-fast) var(--m-ease); }
+.qr-copy::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5L5 9L9.5 3.5' fill='none' stroke='%23067647' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    visibility: hidden; margin-right: 6px; vertical-align: -1px;
+}
+.qr-copy[data-copied="true"]::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5L5 9L9.5 3.5' fill='none' stroke='%23067647' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='10' stroke-dashoffset='10'%3E%3Canimate attributeName='stroke-dashoffset' from='10' to='0' dur='160ms' fill='freeze'/%3E%3C/path%3E%3C/svg%3E");
+    visibility: visible;
+}
+/* M2 — admin scene: link row (0) -> QR block (+90) -> phone caption (+180); canvas is drawn
+   at once, only the wrappers move; replays only on the hidden -> visible transition */
+#affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__link-row { animation: d-rise var(--m-reveal) var(--m-ease) backwards; }
+#affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__qr {
+    animation:
+        d-rise var(--m-reveal) var(--m-ease) 90ms backwards,
+        d-settle-shadow 300ms var(--m-ease) 180ms backwards,
+        d-settle-tone var(--m-fast) var(--m-ease) 480ms forwards;
+}
+#affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__qr-caption { animation: d-rise var(--m-reveal) var(--m-ease) 180ms backwards; }
+/* M5 — final 5s scene: icon (0) -> title/text (+80) -> Connect wallet (+160) -> handoff card (+240) */
+#receiveForm .receive-error svg { animation: d-rise var(--m-reveal) var(--m-ease) backwards; }
+#receiveForm .receive-error__title { animation: d-rise var(--m-reveal) var(--m-ease) 80ms backwards; }
+#receiveForm .receive-error__text { animation: d-rise var(--m-reveal) var(--m-ease) 80ms backwards; }
+#receiveForm #walletConnectReceiveBtn { animation: d-rise var(--m-reveal) var(--m-ease) 160ms backwards; }
+#receiveForm #receiveHandoff {
+    animation:
+        d-rise var(--m-reveal) var(--m-ease) 240ms backwards,
+        d-settle-tone var(--m-fast) var(--m-ease) 480ms forwards;
+}
+/* M12.2 — the desktop QR card settles into an honest waiting tone, then holds still */
+.link-qr { animation: d-settle-tone var(--m-fast) var(--m-ease) 480ms forwards; }
+/* M4 — stage dots + time bar: add-only siblings of .receive__loader inside #receiveForm;
+   boundaries are the same 2500/5000 constants the receive flow uses (single source of truth) */
+#receiveForm { position: relative; }
+.d-load-progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--c-blue); border-radius: 1px; opacity: .85;
+    transform: scaleX(0); transform-origin: 0 50%;
+    animation: d-bar-grow 5000ms linear forwards;
+    pointer-events: none;
+}
+.d-load-stages {
+    position: absolute; left: 0; right: 0; bottom: 8px;
+    display: flex; justify-content: center; gap: 6px;
+    pointer-events: none;
+}
+.d-load-stages i {
+    width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box;
+    border: 1.5px solid var(--c-blue); opacity: .35; display: inline-block;
+}
+.d-load-stages i:first-child { animation: d-dot-fill 120ms var(--m-ease) 2500ms forwards; }
+.d-load-stages i:nth-child(2) { animation: d-dot-fill 120ms var(--m-ease) 4880ms forwards; }
+.d-stage-ghost {
+    position: fixed; z-index: 60; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    animation: d-fade-out 160ms var(--m-ease) forwards;
+}
+/* M8 — network chips: confirmation strictly follows the already-made choice */
+.crypto-select__option { position: relative; transition: background-color var(--m-fast) var(--m-ease); }
+.crypto-select__option.is-active::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5L5 9L9.5 3.5' fill='none' stroke='%231570EF' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    animation: d-fade-in var(--m-fast) var(--m-ease) backwards;
+    pointer-events: none;
+}
+.crypto-select__menu:not([hidden]) { animation: d-menu-in var(--m-fast) var(--m-ease) backwards; }
+.crypto-select__trigger.d-flash { animation: d-flash-border 300ms var(--m-ease); }
+/* M10 — wallet curtain: overlay fade + 12px rise; close keeps the engine's own slide */
+.wc-entry-overlay[data-open="true"] { animation: d-fade-in 160ms var(--m-ease) backwards; }
+.wc-entry-overlay[data-closing="true"] { animation: d-fade-out 200ms var(--m-ease) both; }
+.wc-entry-overlay .wc-entry-modal { animation: d-sheet-in 200ms var(--m-ease) backwards; }
+.wc-entry-overlay[data-mobile-sheet="true"] .wc-entry-modal { animation: d-sheet-in 200ms var(--m-ease) backwards; }
+/* M11 — address validation: border is instant, hint fades in */
+.receive-form__hint:not([hidden]) { animation: d-fade-in var(--m-fast) var(--m-ease) backwards; }
+/* M9 — one-shot scroll reveal, armed by JS only below the fold */
+.d-reveal-arm { opacity: 0; transform: translateY(8px); transition: opacity var(--m-reveal) var(--m-ease), transform var(--m-reveal) var(--m-ease); }
+/* M7 — desktop hover responses (never applied on touch) */
+@media (hover: hover) {
+    .crypto-select__trigger { transition: background-color var(--m-fast) var(--m-ease), border-color var(--m-fast) var(--m-ease); }
+    .crypto-select__trigger:hover { background: #f2f4f7; }
+    .receive-form__btn { transition: background var(--m-fast) var(--m-ease), transform 0ms; }
+    .wallet-connect-btn { transition: background var(--m-fast) var(--m-ease), transform 0ms; }
+    ._header__buttons_1g8q2_17 button:hover { background: #f2f4f7; }
+}
+/* Reduced motion: every new effect is off, not "fast" */
+@media (prefers-reduced-motion: reduce) {
+    .d-load-progress, .d-load-stages, .d-stage-ghost { display: none !important; }
+    #affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__link-row,
+    #affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__qr,
+    #affiliateGeneratedWrapper:not([hidden]) .affiliate-generator__qr-caption,
+    #receiveForm .receive-error svg,
+    #receiveForm .receive-error__title,
+    #receiveForm .receive-error__text,
+    #receiveForm #walletConnectReceiveBtn,
+    #receiveForm #receiveHandoff,
+    .link-qr,
+    .receive-form__hint:not([hidden]),
+    .crypto-select__option,
+    .crypto-select__option.is-active::before,
+    .crypto-select__menu:not([hidden]),
+    .crypto-select__trigger,
+    .crypto-select__trigger.d-flash,
+    .wc-entry-overlay[data-open="true"],
+    .wc-entry-overlay[data-closing="true"],
+    .wc-entry-overlay .wc-entry-modal,
+    .d-reveal-arm,
+    .qr-copy,
+    #affiliateGenerateBtn {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+<script id="d-delight-runtime">
+(function () {
+  'use strict';
+  /* Delight runtime — add-only wrappers (spec §1.1). Every step is fail-silent:
+     a thrown exception leaves the page in the classic static state, nothing sticks. */
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { REDUCED = false; }
+  if (REDUCED) return;
+
+  /* M4 — loader rhythm: dots + time bar as siblings of .receive__loader, stage-text
+     crossfade via a self-owned ghost overlay. No new timers: 2500/5000 stay in CSS. */
+  function initLoaderTrack() {
+    try {
+      var form = document.getElementById('receiveForm');
+      if (!form || !window.MutationObserver) return;
+      function surfaceBehind(el) {
+        var node = el;
+        while (node && node !== document.documentElement) {
+          var bg = '';
+          try { bg = window.getComputedStyle(node).backgroundColor; } catch (_) { break; }
+          if (bg && bg !== 'transparent' && !/,\s*0\)$/.test(bg)) return bg;
+          node = node.parentElement;
+        }
+        return '#FFFFFF';
+      }
+      function showGhost(strong, oldText) {
+        try {
+          var rect = strong.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var cs = window.getComputedStyle(strong);
+          var ghost = document.createElement('div');
+          ghost.className = 'd-stage-ghost';
+          ghost.setAttribute('aria-hidden', 'true');
+          ghost.textContent = oldText;
+          ghost.style.left = rect.left + 'px';
+          ghost.style.top = rect.top + 'px';
+          ghost.style.width = rect.width + 'px';
+          ghost.style.height = rect.height + 'px';
+          ghost.style.fontFamily = cs.fontFamily;
+          ghost.style.fontSize = cs.fontSize;
+          ghost.style.fontWeight = cs.fontWeight;
+          ghost.style.lineHeight = rect.height + 'px';
+          ghost.style.color = cs.color;
+          ghost.style.background = surfaceBehind(strong);
+          document.body.appendChild(ghost);
+        } catch (_) { /* skip this crossfade */ }
+      }
+      function watchStageText(strong) {
+        var prevStage = strong.textContent;
+        var mo = new MutationObserver(function () {
+          try {
+            var now = strong.textContent;
+            if (now === prevStage) return;
+            showGhost(strong, prevStage);
+            prevStage = now;
+          } catch (_) { /* skip */ }
+        });
+        mo.observe(strong, { characterData: true, childList: true, subtree: true });
+      }
+      var mo = new MutationObserver(function () {
+        try {
+          if (!form.querySelector('.receive__loader')) return;
+          if (form.querySelector('.d-load-progress')) return;
+          var bar = document.createElement('div');
+          bar.className = 'd-load-progress';
+          bar.setAttribute('aria-hidden', 'true');
+          var stages = document.createElement('div');
+          stages.className = 'd-load-stages';
+          stages.setAttribute('aria-hidden', 'true');
+          stages.innerHTML = '<i></i><i></i>';
+          form.appendChild(bar);
+          form.appendChild(stages);
+          var strong = form.querySelector('.receive__loader strong');
+          if (strong) watchStageText(strong);
+        } catch (_) { /* stay classic */ }
+      });
+      mo.observe(form, { childList: true, subtree: true });
+    } catch (_) { /* stay classic */ }
+  }
+
+  /* Shared animationend housekeeping (one bubble listener; flash cleanup, ghost cleanup). */
+  function initAnimationEnd() {
+    try {
+      document.addEventListener('animationend', function (ev) {
+        try {
+          var t = ev.target;
+          if (!t || !(t instanceof Element) || !t.classList) return;
+          if (ev.animationName === 'd-flash-border' && t.classList.contains('d-flash')) { t.classList.remove('d-flash'); return; }
+          if (ev.animationName === 'd-fade-out' && t.classList.contains('d-stage-ghost') && t.parentNode) { t.parentNode.removeChild(t); return; }
+        } catch (_) { /* ignore */ }
+      });
+    } catch (_) { /* ignore */ }
+  }
+
+  /* M6 — focus contract: after the admin scene assembles, the Copy button takes focus;
+     the wallet curtain returns focus on close (standard dialog contract). */
+  function initFocus() {
+    try {
+      document.addEventListener('animationend', function (ev) {
+        try {
+          if (ev.animationName !== 'd-rise') return;
+          var t = ev.target;
+          if (!t || !(t instanceof Element)) return;
+          var wrap = document.getElementById('affiliateGeneratedWrapper');
+          if (!wrap || wrap.hidden) return;
+          if (!(t.classList.contains('affiliate-generator__qr-caption') || t.id === 'affiliateQrBlock')) return;
+          var btn = document.getElementById('affiliateCopyBtn');
+          if (btn && document.activeElement !== btn) {
+            try { btn.focus({ preventScroll: true }); } catch (_) { try { btn.focus(); } catch (_2) {} }
+          }
+        } catch (_) { /* ignore */ }
+      });
+    } catch (_) { /* ignore */ }
+  }
+
+  function initCurtainFocus() {
+    try {
+      if (!window.MutationObserver) return;
+      var restore = null;
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          try {
+            var t = muts[i].target;
+            if (!t || !(t instanceof Element) || !t.classList || !t.classList.contains('wc-entry-overlay')) continue;
+            if (muts[i].attributeName !== 'data-open') continue;
+            if (t.getAttribute('data-open') === 'true') {
+              try { restore = document.activeElement; } catch (_) { restore = null; }
+              var first = t.querySelector('.wc-entry-option');
+              if (first) { try { first.focus({ preventScroll: true }); } catch (_) { try { first.focus(); } catch (_2) {} } }
+            } else {
+              var back = restore; restore = null;
+              if (back && back.focus && (back.offsetWidth || back.offsetHeight)) {
+                try { back.focus({ preventScroll: true }); } catch (_) { try { back.focus(); } catch (_2) {} }
+              }
+            }
+          } catch (_) { /* ignore */ }
+        }
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['data-open'], subtree: true });
+    } catch (_) { /* ignore */ }
+  }
+
+  /* M8 — trigger flash after a network choice (the single document-level capture listener).
+     The select re-renders on choice, so the flash re-queries the live DOM one tick later. */
+  function initSelectFlash() {
+    try {
+      document.addEventListener('click', function (ev) {
+        try {
+          var node = ev.target instanceof Element ? ev.target : null;
+          var option = node && node.closest ? node.closest('.crypto-select__option') : null;
+          if (!option) return;
+          var value = option.getAttribute('data-value') || '';
+          if (!value) return;
+          window.setTimeout(function () {
+            try {
+              var active = document.querySelector('.crypto-select__option.is-active[data-value="' + value.replace(/"/g, '') + '"]');
+              var box = active ? active.closest('.crypto-select') : null;
+              var trigger = box ? box.querySelector('.crypto-select__trigger') : null;
+              if (!trigger) return;
+              trigger.classList.remove('d-flash');
+              void trigger.offsetWidth;
+              trigger.classList.add('d-flash');
+            } catch (_) { /* no flash this round */ }
+          }, 0);
+        } catch (_) { /* ignore */ }
+      }, true);
+    } catch (_) { /* ignore */ }
+  }
+
+  /* M9 — one-shot reveal for descriptive blocks strictly below the fold; without JS
+     or IntersectionObserver nothing is ever hidden. */
+  function initReveal() {
+    try {
+      if (!('IntersectionObserver' in window)) return;
+      var candidates = [];
+      var notice = document.getElementById('legacyNotice');
+      var intro = document.getElementById('invoiceIntro');
+      if (notice) candidates.push(notice);
+      if (intro) candidates.push(intro);
+      var faqItems = document.querySelectorAll('#faqBurger ._accordionItemWrapper_q5tz2_8');
+      for (var i = 0; i < faqItems.length; i++) candidates.push(faqItems[i]);
+      var vh = window.innerHeight || 800;
+      var belowFold = [];
+      for (var j = 0; j < candidates.length; j++) {
+        try {
+          if (candidates[j].getBoundingClientRect().top > vh) belowFold.push(candidates[j]);
+        } catch (_) { /* skip */ }
+      }
+      if (!belowFold.length) return;
+      var io = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting) {
+            try { entries[k].target.classList.remove('d-reveal-arm'); } catch (_) { /* keep visible */ }
+            io.unobserve(entries[k].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var m = 0; m < belowFold.length; m++) {
+        try { belowFold[m].classList.add('d-reveal-arm'); io.observe(belowFold[m]); } catch (_) { /* static */ }
+      }
+    } catch (_) { /* static */ }
+  }
+
+  /* Wow-point, phone variant: one short vibration when a link lands in the clipboard. */
+  function initVibrate() {
+    try {
+      if (!window.MutationObserver || !navigator.vibrate) return;
+      var coarse = false;
+      try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch (_) { coarse = false; }
+      if (!coarse) return;
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          try {
+            var t = muts[i].target;
+            if (t instanceof Element && t.classList.contains('qr-copy') && t.getAttribute('data-copied') === 'true') {
+              navigator.vibrate(10);
+            }
+          } catch (_) { /* ignore */ }
+        }
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['data-copied'], subtree: true });
+    } catch (_) { /* ignore */ }
+  }
+
+  initLoaderTrack();
+  initAnimationEnd();
+  initFocus();
+  initCurtainFocus();
+  initSelectFlash();
+  initReveal();
+  initVibrate();
 })();
 </script>
 <style id="d-resume-css">
