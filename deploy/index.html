@@ -6625,6 +6625,7 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
         .invoice-receive-mode #createInvoiceEntry,
         .invoice-receive-mode .home-only { display: none; }
         .invoice-link-mode .home-only { display: none; }
+        .invoice-link-mode #createInvoiceEntry { display: none; }
         .crypto-select__option[data-value="solana"],
         .crypto-select__option[data-value="SOL"] { display: none; }
         .invoice-link-mode #legacyDocs,
@@ -6708,6 +6709,7 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
             .link-qr canvas, .link-qr__caption, .link-qr__fallback { display: none !important; }
             .affiliate-generator__qr, .link-qr { flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
             .affiliate-generator__qr .affiliate-generator__qr-actions, .link-qr .affiliate-generator__qr-actions { width: 100%; }
+            #paymentInfoLanding .link-qr { display: none !important; }
             #wcNudgeQr { flex-direction: column; align-items: stretch; text-align: center; }
             #wcNudgeQr .link-qr__caption { display: block !important; }
             #wcNudgeQr .qr-copy { width: 100%; min-height: 44px; }
@@ -9611,7 +9613,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     <div id="root">
         <div class="_containerWrapper_1qmci_1">
             <div class="_container_1qmci_1">
-                <div class="_header_1g8q2_1"><a class="_header__logo_1g8q2_7" href="https://heleket.com/"><svg width="1em" height="1em" viewBox="0 0 116 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="_header_1g8q2_1"><a class="_header__logo_1g8q2_7" href="/?mode=admin"><svg width="1em" height="1em" viewBox="0 0 116 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M42.9 19H47.5L44 15.6H42.9C42.5372 15.6 42.2402 15.4771 41.9816 15.2184C41.7229 14.9598 41.6 14.6628 41.6 14.3V0H38.2V14.3C38.2 15.1658 38.4042 15.9647 38.8185 16.6852L38.8223 16.6917L38.8262 16.698C39.253 17.3916 39.8233 17.9524 40.5307 18.3768L40.5388 18.3815C41.2577 18.7948 42.0482 19 42.9 19Z" fill="#F21818"></path>
                             <path d="M77.0029 19H82.0161L72.7131 11.4188L80.7854 4.80004H75.9417L67.8871 11.527V3.48091e-05H64.4871V19H67.8871V15.3768L70.1738 13.5041L77.0029 19Z" fill="#F21818"></path>
                             <path d="M105.407 19H102.007V8.20003H98.407V4.80004H102.007V3.48091e-05H105.407V4.80004H116V8.20003H105.407V19Z" fill="#F21818"></path>
@@ -12963,7 +12965,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     maybeRedirectToDefaultProvider();
     const headerLogo = document.querySelector('._header__logo_1g8q2_7');
     if (headerLogo) {
-      headerLogo.href = '/';
+      headerLogo.href = '/?mode=admin';
       headerLogo.setAttribute('aria-label', 'Back to main page');
     }
     initAffiliateGenerator();
@@ -13283,6 +13285,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     function mount(parent, before) {
         var node = ensureNudge();
         if (!node || !parent) return;
+        try { if (!matchMedia('(pointer: fine)').matches) return; } catch (e) { /* matchMedia unavailable: keep the desktop default */ }
         node.hidden = false;
         node.setAttribute('data-nudge-live', '1');
         if (node.parentNode !== parent) { try { parent.insertBefore(node, before || null); } catch (e) { /* ignore */ } }
@@ -13801,6 +13804,7 @@ body.d-arrival-run #invoiceBlock { animation: d-rise var(--m-base) var(--m-ease)
         cta.setAttribute('data-i18n', 'connectWalletForReceive');
         cta.textContent = 'Connect wallet';
         receiveBtn.parentNode.insertBefore(cta, receiveBtn.nextSibling);
+        receiveBtn.style.display = 'none';
         cta.addEventListener('click', async function (event) {
           event.preventDefault();
           if (cta.dataset.wcBusy === '1') return;
