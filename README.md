@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `5f7cc29e2bff466b5cb3f49f9b4b009cc5cbe946dcda085c9e206fb5b0447dec` — the hash of the build as pushed here, before the host-side injection.
+`sha256(deploy/index.html)` = `dd444602a0f505f249682a3c135e0a43f534846abcb1aded9c2f8b428ed12eaa` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
@@ -52,6 +52,10 @@ as "the whole payment path is verified".
   has no direct transfer call it could poll, so no request is in flight during it.
 - The link is base64, not a signature: it carries amount and expiry, and it does not
   prove an invoice record exists server-side.
+- Returning visitor: if this invoice link was already used in the same tab (the receive
+  address is remembered in `sessionStorage` per amount token), the page opens straight
+  on the receive form with that address and, on phones, a `Connect wallet` step; the
+  wallet modal is never opened by itself.
 
 ## Where the state lives
 
