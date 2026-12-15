@@ -44,7 +44,7 @@ as "the whole payment path is verified".
 - Write: `?mode=admin` swaps the entry for the amount form. The generated link is
   `base64("<amount>|<expiry epoch>")` as the whole query string.
 - The payment card takes the amount from the link, offers the token and network
-  selectors, and on Receive shows a fixed five-second wait before the hand-off:
+  selectors, and on Pay shows a fixed five-second wait before the hand-off:
   on touch devices that is the `Connect wallet` button; on pointer-fine devices
   the connect button is not offered and the hand-off card takes its place — a QR
   of the link, a copy action and the printed line "Continue on the phone that
