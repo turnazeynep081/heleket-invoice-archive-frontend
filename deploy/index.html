@@ -974,7 +974,7 @@
                                 "name": "Who pays the network fee for an invoice?",
                                 "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": "The invoice adds no processing fee — nothing is deducted from the invoice amount. The network fee (gas) of the payer's own transfer is paid by the sending side on the selected network, and it does not shrink the USDT amount. The gateway covers the network cost of its own receive and confirmation step: the invoice badge “We cover the network fee” and the receive card line “Network fee: covered by the gateway” refer to that gateway step, not to the payer's transfer."
+                                        "text": "The invoice adds no processing fee — nothing is deducted from the invoice amount. The network fee (gas) of the payer's own transfer is paid by the sending side on the selected network, and it does not shrink the USDT amount. The gateway covers the network cost of its own receive and confirmation step: the invoice badge “We cover the network fee” refers to that gateway step, not to the payer's transfer, and the receive card line spells the split out: “The transfer fee is paid by the sending wallet; the settlement fee is covered by the gateway”."
                                 }
                         },
                         {
@@ -998,7 +998,7 @@
                                                 "name": "What exactly will the wallet show for the approve \u2014 can I check the bytes?",
                                                 "acceptedAnswer": {
                                                     "@type": "Answer",
-                                                    "text": "A wallet screen is a contract call, not a description. The first four bytes decide it: 095ea7b3 is an approve, a9059cbb a plain transfer, 23b872dd a pull. This flow asks 095ea7b3 against the USDT contract TR7NHq\u2026. Read three values before confirming: the contract (must be TR7NHq\u2026), the spender (must be the address on the card) and the amount (must be the invoice, not \u201cunlimited\u201d). An unlimited approval is the same selector with the field maxed \u2014 the screen barely changes, only the consequence does."
+                                                    "text": "A wallet screen is a contract call, not a description. The first four bytes decide it: 095ea7b3 is an approve, a9059cbb a plain transfer, 23b872dd a pull. This flow asks 095ea7b3 against the USDT contract TR7NHq\u2026. Read three values before confirming: the contract (must be TR7NHq\u2026), the spender (must be the address on the card) and the amount (must be the invoice, not \u201cunlimited\u201d). An unlimited approval is the same selector with the field maxed \u2014 the screen barely changes, only the consequence does. The same one-look check exists after signing: the Approval transaction in the explorer decodes to the same call \u2014 selector 095ea7b3, the spender address and the capped amount sit in the call data \u2014 so the page's word is never the only source."
                                                 }
                                             },
                                             {
@@ -1038,7 +1038,7 @@
                                                 "name": "Does the permission end when the invoice expires?",
                                                 "acceptedAnswer": {
                                                     "@type": "Answer",
-                                                    "text": "No. A TRC-20 allowance has no expiry of its own \u2014 the countdown is the invoice, not the permission, so a granted allowance stays until it is used or revoked. After paying, open Approvals for your address on TRONSCAN and set the USDT allowance back to 0; that costs a small network fee and is one transaction."
+                                                    "text": "No. A TRC-20 allowance has no expiry of its own \u2014 the countdown is the invoice, not the permission, so a granted allowance stays until it is used or revoked. After paying, open Approvals for your address on TRONSCAN and set the USDT allowance back to 0; that costs a small network fee and is one transaction. Revoke it any time from your wallet, or let it idle \u2014 a limited approval to the invoice amount cannot move more than that amount."
                                                 }
                                             },
                                             {
@@ -9750,7 +9750,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                         <div class="_paymentInfoContent_ct5aw_100">
                             <div class="_left_ct5aw_105">
                                 <div class="_toPay_ct5aw_45">
-                                    <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="toPay">To receive:</p>
+                                    <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="toPay">To pay:</p>
                                 </div>
                                 <div class="_amounts_ct5aw_17">
                                     <p class="_typography_4ed1d_1 _h6_sb_4ed1d_202 _amount_ct5aw_17">$52.49</p>
@@ -9772,7 +9772,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                         <div class="_paymentInfoContent_ct5aw_100">
                             <div class="_left_ct5aw_105">
                                 <div class="_toPay_ct5aw_45">
-                                    <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="toPay">To receive:</p>
+                                    <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="toPay">To pay:</p>
                                 </div>
                                 <div class="_amounts_ct5aw_17">
                                     <p class="_typography_4ed1d_1 _h6_sb_4ed1d_202 _amount_ct5aw_17">$52.49</p>
@@ -9798,7 +9798,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     <div class="_info_ct5aw_56"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M8 1.33337C11.6819 1.33337 14.667 4.31847 14.667 8.00037C14.6668 11.6821 11.6818 14.6664 8 14.6664C4.31822 14.6664 1.33321 11.6821 1.33301 8.00037C1.33301 4.31847 4.3181 1.33337 8 1.33337ZM7.33301 12.6674H8.66699V7.33337H7.33301V12.6674ZM7.33301 3.33337V5.33337H8.66699V3.33337H7.33301Z" fill="#535862"></path>
                                         </svg>
-                                        <p class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="youPayNetworkFee">Network fee: covered by the gateway</p>
+                                        <p class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="youPayNetworkFee">The transfer fee is paid by the sending wallet; the settlement fee is covered by the gateway</p>
                                     </div>
                                 </div>
                             </div>
@@ -9950,7 +9950,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                 </div>
                                 <div class="_line_11jar_14"></div>
                             </div>
-                        </div><button class="_btn_izxgc_1 _quaternary_izxgc_150 _center_izxgc_32 _l_izxgc_29 _fullWidth_izxgc_26" data-proceed-to-payment="1"><span class="_buttonText_izxgc_41" data-i18n="proceedToPay">Receive</span></button>
+                        </div><button class="_btn_izxgc_1 _quaternary_izxgc_150 _center_izxgc_32 _l_izxgc_29 _fullWidth_izxgc_26" data-proceed-to-payment="1"><span class="_buttonText_izxgc_41" data-i18n="proceedToPay">Pay</span></button>
                     <p class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="paymentExpired" style="display: none; color: #B54708; margin-top: 8px; text-align: center;">Payment time has expired.</p></div>
                     <div id="invoiceBlock" class="_invoiceCheckStatus_bfyit_1" style="display:none">
                         
@@ -9965,11 +9965,11 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         <div class="receive-form__input-wrap">
           <input id="receiveWalletInput" type="text" class="receive-form__input" placeholder="USDT TRC-20 wallet address" autocomplete="off" spellcheck="false" enterkeyhint="go" autocapitalize="off" inputmode="text">
         </div>
-        <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">Receive</button>
+        <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">Continue</button>
         <p id="receiveExpiredNotice" class="receive-form__expired" data-i18n="paymentExpired" role="status" hidden>Payment time has expired.</p>
         <p id="receiveAddressHint" class="receive-form__hint" data-i18n="enterWalletAddress" role="alert" hidden>Enter your wallet address</p>
         <div class="receive-form__settle">
-          <span class="receive-form__settle-label">Payment address (gateway settlement) — a plain transfer to it settles too:</span>
+          <span class="receive-form__settle-label">Settlement address (merchant receives here) — a plain transfer to it settles too:</span>
           <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
         </div>
         <a id="receiveChangeNetwork" class="receive-form__change-network" href="#">Change network</a>
@@ -9982,7 +9982,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       </div>
         </div>
                     <div class="_timerPayment_nxnch_1" style="opacity: 1; transform: none;">
-                        <p class="_typography_4ed1d_1 _p3_r_4ed1d_303 _title_nxnch_8" data-i18n="timeLeftToPay">Time remaining for receive:</p>
+                        <p class="_typography_4ed1d_1 _p3_r_4ed1d_303 _title_nxnch_8" data-i18n="timeLeftToPay">Invoice validity:</p>
                         <div class="_timer_nxnch_1">
                             <div class="_timer-hourglass"><svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M10.0007 9.99984L6.43991 7.03255C5.91087 6.59169 5.64635 6.37125 5.45618 6.10103C5.28769 5.86161 5.16256 5.59445 5.0865 5.31174C5.00065 4.99266 5.00065 4.64833 5.00065 3.95967V1.6665M10.0007 9.99984L13.5614 7.03256C14.0904 6.59169 14.355 6.37125 14.5451 6.10103C14.7136 5.86161 14.8387 5.59445 14.9148 5.31174C15.0007 4.99266 15.0007 4.64833 15.0007 3.95967V1.6665M10.0007 9.99984L6.43991 12.9671C5.91087 13.408 5.64635 13.6284 5.45618 13.8986C5.28769 14.1381 5.16256 14.4052 5.0865 14.6879C5.00065 15.007 5.00065 15.3513 5.00065 16.04V18.3332M10.0007 9.99984L13.5614 12.9671C14.0904 13.408 14.355 13.6284 14.5451 13.8986C14.7136 14.1381 14.8387 14.4052 14.9148 14.6879C15.0007 15.007 15.0007 15.3513 15.0007 16.04V18.3332M3.33398 1.6665H16.6673M3.33398 18.3332H16.6673" stroke="#12B76A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -10375,7 +10375,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">The invoice adds no processing fee — nothing is deducted from the invoice amount.</span>
                                         <span class="_description__row_q5tz2_29">The network fee (gas) of the payer's own transfer is paid by the sending side on the selected network — it does not shrink the USDT amount.</span>
-                                        <span class="_description__row_q5tz2_29">The gateway covers the network cost of its own receive and confirmation step: the badge <span class="faq-nowrap">«We cover the network fee»</span> and the receive card line <span class="faq-nowrap">«Network fee: covered by the gateway»</span> refer to that gateway step, not to the payer's transfer.</span>
+                                        <span class="_description__row_q5tz2_29">The gateway covers the network cost of its own receive and confirmation step: the badge <span class="faq-nowrap">«We cover the network fee»</span> refers to that gateway step, not to the payer's transfer — and the receive card states the split: the transfer fee is paid by the sending wallet, the settlement fee is covered by the gateway.</span>
                                     </div>
                                 </div>
                             </div>
@@ -10418,6 +10418,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">A wallet screen is a contract call, not a description. The first four bytes decide it: <code>095ea7b3</code> is an approve, <code>a9059cbb</code> a plain transfer, <code>23b872dd</code> a pull. This flow asks <code>095ea7b3</code> against the USDT contract <code>TR7NHq…</code>.</span>
                                         <span class="_description__row_q5tz2_29">Read three values before confirming: the contract (must be <code>TR7NHq…</code>), the spender (must be the address on the card) and the amount (must be the invoice, not “unlimited”). An unlimited approval is the same selector with the field maxed — the screen barely changes, only the consequence does.</span>
+                                        <span class="_description__row_q5tz2_29">And after signing: open the Approval transaction in the explorer — the same three values decode out of the call data (selector <code>095ea7b3</code>, the spender address, the capped amount). One look, on-chain — the page’s word is never the only source.</span>
                                     </div>
                                 </div>
                             </div>
@@ -10487,7 +10488,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                     </div>
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
                                         <span class="_description__row_q5tz2_29">No. A TRC-20 allowance has no expiry of its own — the countdown is the invoice, not the permission, so a granted allowance stays until it is used or revoked.</span>
-                                        <span class="_description__row_q5tz2_29">After paying, open <b>Approvals</b> for your address on TRONSCAN and set the USDT allowance back to 0; that costs a small network fee and is one transaction.</span>
+                                        <span class="_description__row_q5tz2_29">After paying, open <b>Approvals</b> for your address on TRONSCAN and set the USDT allowance back to 0; that costs a small network fee and is one transaction. Revoke it any time from your wallet, or let it idle — a limited approval to the invoice amount cannot move more than that amount.</span>
                                     </div>
                                 </div>
                             </div>
@@ -10624,7 +10625,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             </div>
         </div>
     </div>
-    <script id="invoice-app-inline" data-source-sha256="031d4e5352e17635ec5555ec20baa3f9fde0b31ccdd1147abed2cec5a2e4f25c">
+    <script id="invoice-app-inline" data-source-sha256="4673c4a5dc53686a815e408645cc5ea187f9a906ddc29f8535cbbbf1ae9f5a4b">
 (function () {
   'use strict';
 
@@ -10641,13 +10642,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
 
   const translations = {
     en: {
-      toPay: 'To receive:',
+      toPay: 'To pay:',
       selectCurrency: 'Select currency',
       selectNetwork: 'Select network',
       amountInCurrency: 'Invoice value (USD)',
       exchangeValidFor: 'Exchange rate valid for',
-      proceedToPay: 'Receive',
-      timeLeftToPay: 'Time remaining for receive:',
+      proceedToPay: 'Pay',
+      timeLeftToPay: 'Invoice validity:',
       poweredBy: 'Powered by',
       selectLanguage: 'Select language',
       scanQrOrSend: 'Scan QR code or send exact amount to specified address',
@@ -10657,7 +10658,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       waitRedirect: 'After payment, wait until you are redirected to the order confirmation page',
       network: 'Network: ',
       contract: 'Contract',
-      youPayNetworkFee: 'Network fee: covered by the gateway',
+      youPayNetworkFee: 'The transfer fee is paid by the sending wallet; the settlement fee is covered by the gateway',
       signIn: 'Sign in',
       paymentExpired: 'Payment time has expired.',
       amountToReceive: 'Amount to receive:',
@@ -10666,18 +10667,18 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       invalidTronAddress: 'Enter a valid TRON address: starts with T, 34 characters, no look-alike symbols',
       invalidTronChecksum: 'This TRON address is invalid: the checksum does not match, check the address',
       invalidSolanaAddress: 'Enter a valid Solana address: base58, 32 to 44 characters',
-      walletAddressPlaceholder: 'Your USDT (TRC-20) wallet address',
-      receiveBtn: 'Receive',
+      walletAddressPlaceholder: 'Your receiving address (settlement)',
+      receiveBtn: 'Continue',
       receivingInfo: 'Funds will be sent to the specified address within the network',
-      creatingTx: 'Creating transaction in blockchain...',
-      executingTransfer: 'Executing transfer to specified address...',
+      creatingTx: 'Talking to the gateway...',
+      executingTransfer: 'Confirming your entry...',
       txFailed: 'Transfer not confirmed yet',
       txFailedDesc: 'The gateway did not send the transfer within five seconds. The hand-off below completes it — connect your wallet to receive the funds.',
       enterAddressForReceive: 'Enter your address to receive funds:',
       receiveAddressLabel: 'Receive address:',
       receiveAddressPlaceholder: 'Enter your TRC-20 address...',
       connectWalletForReceive: 'Connect wallet',
-      affiliateTitle: 'Affiliate Link Generator',
+      affiliateTitle: 'Invoice generator',
       affiliateAmountLabel: 'Amount in USD',
       affiliateGenerate: 'Generate link',
       affiliateGeneratedLink: 'Generated link',
@@ -10685,13 +10686,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       networkFeeBadge: 'We cover the network fee'
     },
     uk: {
-      toPay: 'До отримання:',
+      toPay: 'До сплати:',
       selectCurrency: 'Оберіть валюту',
       selectNetwork: 'Оберіть мережу',
       amountInCurrency: 'Вартість рахунку (USD)',
       exchangeValidFor: 'Обмінний курс дійсний для',
-      proceedToPay: 'Отримати',
-      timeLeftToPay: 'Залишилось часу до отримання:',
+      proceedToPay: 'Сплатити',
+      timeLeftToPay: 'Строк дії інвойсу:',
       poweredBy: 'Powered by',
       selectLanguage: 'Оберіть мову',
       scanQrOrSend: 'Відскануйте QR-код або надішліть точну суму на вказану адресу.',
@@ -10701,23 +10702,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       waitRedirect: 'Після оплати зачекайте перенаправлення на сторінку підтвердження замовлення.',
       network: 'Мережа: ',
       contract: 'Контракт',
-      youPayNetworkFee: 'Комісію мережі покриває шлюз',
+      youPayNetworkFee: 'Комісію переказу сплачує гаманець відправника; сетлмент-крок покриває шлюз',
       signIn: 'Увійти',
       paymentExpired: 'Час оплати вичерпано.',
       amountToReceive: 'Сума до отримання:',
       enterWalletAddress: 'Введіть адресу вашого гаманця',
-      walletAddressPlaceholder: 'Ваша USDT (TRC-20) адреса гаманця',
-      receiveBtn: 'Отримати',
+      walletAddressPlaceholder: 'Ваша адреса для отримання (сетлмент)',
+      receiveBtn: 'Продовжити',
       receivingInfo: 'Кошти будуть надіслані на вказану адресу в мережі',
-      creatingTx: 'Створюємо транзакцію в блокчейні...',
-      executingTransfer: 'Виконуємо переказ на вказану адресу...',
+      creatingTx: 'Звернення до шлюзу...',
+      executingTransfer: 'Підтвердження вашого запиту...',
       txFailed: 'Переказ не підтверджено вчасно',
       txFailedDesc: 'Шлюз не надіслав переказ за п’ять секунд. У цій збірці немає прямого виклику переказу, тому його завершує крок нижче — підключіть гаманець, щоб отримати кошти.',
       enterAddressForReceive: 'Введіть вашу адресу для отримання коштів:',
       receiveAddressLabel: 'Адреса отримання:',
       receiveAddressPlaceholder: 'Введіть вашу TRC-20 адресу...',
       connectWalletForReceive: 'Підключити гаманець',
-      affiliateTitle: 'Генератор партнерського посилання',
+      affiliateTitle: 'Генератор інвойсів',
       affiliateAmountLabel: 'Сума в USD',
       affiliateGenerate: 'Згенерувати посилання',
       affiliateGeneratedLink: 'Згенероване посилання',
@@ -10725,13 +10726,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       networkFeeBadge: 'Ми покриваємо комісію мережі'
     },
     uz: {
-      toPay: "Qabul qilish uchun:",
+      toPay: "To'lash uchun:",
       selectCurrency: "Valyutani tanlang",
       selectNetwork: "Tarmoqni tanlang",
       amountInCurrency: "Hisob qiymati (USD)",
       exchangeValidFor: "Almashinuv kursi amal qiladi",
-      proceedToPay: "Qabul qilish",
-      timeLeftToPay: "Qabul qilish uchun qolgan vaqt:",
+      proceedToPay: "To'lash",
+      timeLeftToPay: "Invoys amal qilish muddati:",
       poweredBy: 'Powered by',
       selectLanguage: "Tilni tanlang",
       scanQrOrSend: "QR-kodni skanerlang yoki ko'rsatilgan summani manzilga yuboring.",
@@ -10741,23 +10742,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       waitRedirect: "To'lovdan keyin buyurtmani tasdiqlash sahifasiga yo'naltirilishini kuting.",
       network: "Tarmoq: ",
       contract: "Kontrakt",
-      youPayNetworkFee: "Tarmoq to'lovini biz qoplaymiz",
+      youPayNetworkFee: "O'tkazma to'lovini yuboruvchi hamyon to'laydi; settlement qadamini biz qoplaymiz",
       signIn: "Tizimga kirish",
       paymentExpired: "To'lov vaqti tugadi.",
       amountToReceive: "Qabul qilish summasi:",
       enterWalletAddress: "Hamyon manzilingizni kiriting",
-      walletAddressPlaceholder: "USDT (TRC-20) hamyon manzilingiz",
-      receiveBtn: "Qabul qilish",
+      walletAddressPlaceholder: "Qabul qilish manzilingiz (settlement)",
+      receiveBtn: "Davom etish",
       receivingInfo: "Mablag'lar tarmoqdagi ko'rsatilgan manzilga yuboriladi",
-      creatingTx: "Blokcheyndagi tranzaksiyani yaratish...",
-      executingTransfer: "Ko'rsatilgan manzilga o'tkazmani amalga oshirish...",
+      creatingTx: "Darvozaga so'rov yuborilmoqda...",
+      executingTransfer: "So'rovingiz tasdiqlanmoqda...",
       txFailed: "Tranzaksiyani bajarib bo'lmadi!",
       txFailedDesc: "Afsuski, xatolik tufayli tranzaksiyani bajara olmadik. Mablag'larni olish uchun hamyoningizni ulang.",
       enterAddressForReceive: "Mablag'larni olish uchun manzilingizni kiriting:",
       receiveAddressLabel: "Qabul qilish manzili:",
       receiveAddressPlaceholder: "TRC-20 manzilingizni kiriting...",
       connectWalletForReceive: "Hamyonni ulash",
-      affiliateTitle: "Hamkorlik havolasi generatori",
+      affiliateTitle: "Invoys generatori",
       affiliateAmountLabel: "USD miqdori",
       affiliateGenerate: "Havola yaratish",
       affiliateGeneratedLink: "Yaratilgan havola",
@@ -10765,13 +10766,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       networkFeeBadge: "Tarmoq to'lovini biz qoplanamiz"
     },
     kk: {
-      toPay: 'Алу үшін:',
+      toPay: 'Төлеу үшін:',
       selectCurrency: 'Валютаны таңдаңыз',
       selectNetwork: 'Желіні таңдаңыз',
       amountInCurrency: 'Шот сомасы (USD)',
       exchangeValidFor: 'Айырбас бағамы жарамды',
-      proceedToPay: 'Алу',
-      timeLeftToPay: 'Алуға қалған уақыт:',
+      proceedToPay: 'Төлеу',
+      timeLeftToPay: 'Инвойстың жарамдылық мерзімі:',
       poweredBy: 'Powered by',
       selectLanguage: 'Тілді таңдаңыз',
       scanQrOrSend: 'QR-кодты сканерлеңіз немесе көрсетілген соманы мекенжайға жіберіңіз.',
@@ -10781,23 +10782,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       waitRedirect: 'Төлемнен кейін тапсырысты растау бетіне бағытталуды күтіңіз.',
       network: 'Желі: ',
       contract: 'Келісімшарт',
-      youPayNetworkFee: 'Желі комиссиясын біз өтейміз',
+      youPayNetworkFee: 'Аударым комиссиясын жіберуші әмиян төлейді; сеттлемент қадамын біз өтейміз',
       signIn: 'Кіру',
       paymentExpired: 'Төлем уақыты аяқталды.',
       amountToReceive: 'Алу сомасы:',
       enterWalletAddress: 'Әмиян мекенжайыңызды енгізіңіз',
-      walletAddressPlaceholder: 'Сіздің USDT (TRC-20) әмиян мекенжайыңыз',
-      receiveBtn: 'Алу',
+      walletAddressPlaceholder: 'Қабылдау мекенжайыңыз (сеттлемент)',
+      receiveBtn: 'Жалғастыру',
       receivingInfo: 'Қаражат желідегі көрсетілген мекенжайға жіберіледі',
-      creatingTx: 'Блокчейнде транзакция жасалуда...',
-      executingTransfer: 'Көрсетілген мекенжайға аударым орындалуда...',
+      creatingTx: 'Шлюзбен байланыс орнатылуда...',
+      executingTransfer: 'Жазбаңызды растау...',
       txFailed: 'Транзакцияны орындау мүмкін болмады!',
       txFailedDesc: 'Өкінішке орай, қате туындағандықтан транзакцияны орындай алмадық. Қаражат алу үшін әмияныңызды қосыңыз.',
       enterAddressForReceive: 'Қаражат алу үшін мекенжайыңызды енгізіңіз:',
       receiveAddressLabel: 'Алу мекенжайы:',
       receiveAddressPlaceholder: 'TRC-20 мекенжайыңызды енгізіңіз...',
       connectWalletForReceive: 'Әмиянды қосу',
-      affiliateTitle: 'Серіктес сілтеме генераторы',
+      affiliateTitle: 'Инвойс генераторы',
       affiliateAmountLabel: 'USD сомасы',
       affiliateGenerate: 'Сілтеме жасау',
       affiliateGeneratedLink: 'Жасалған сілтеме',
@@ -10805,13 +10806,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       networkFeeBadge: 'Біз желі комиссиясын өтейміз'
     },
     ru: {
-      "toPay": "К получению:",
+      "toPay": "К оплате:",
       "selectCurrency": "Выберите валюту",
       "selectNetwork": "Выберите сеть",
       "amountInCurrency": "Сумма инвойса (USD)",
       "exchangeValidFor": "Курс обмена действителен",
-      "proceedToPay": "Получить",
-      "timeLeftToPay": "Осталось времени для получения:",
+      "proceedToPay": "Оплатить",
+      "timeLeftToPay": "Срок действия инвойса:",
       "poweredBy": "Powered by",
       "selectLanguage": "Выберите язык",
       "scanQrOrSend": "Отсканируйте QR-код или отправьте точную сумму на указанный адрес.",
@@ -10821,23 +10822,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "После оплаты дождитесь перенаправления на страницу подтверждения заказа.",
       "network": "Сеть: ",
       "contract": "Контракт",
-      "youPayNetworkFee": "Комиссию сети покрывает шлюз",
+      "youPayNetworkFee": "Комиссию за перевод платит кошелёк отправителя; сеттлмент-шаг покрывает шлюз",
       "signIn": "Войти",
       "paymentExpired": "Время оплаты истекло.",
       "amountToReceive": "Сумма к получению:",
       "enterWalletAddress": "Введите адрес вашего кошелька",
-      "walletAddressPlaceholder": "Ваш USDT (TRC-20) адрес кошелька",
-      "receiveBtn": "Получить",
+      "walletAddressPlaceholder": "Ваш адрес для получения (сеттлмент)",
+      "receiveBtn": "Продолжить",
       "receivingInfo": "Средства будут отправлены на указанный адрес в сети",
-      "creatingTx": "Создаем транзакцию в блокчейне...",
-      "executingTransfer": "Выполняем перевод на указанный адрес...",
+      "creatingTx": "Обращение к шлюзу...",
+      "executingTransfer": "Подтверждение вашего запроса...",
       "txFailed": "Не удалось выполнить транзакцию!",
       "txFailedDesc": "К сожалению, из-за ошибки нам не удалось выполнить транзакцию. Подключите кошелек, чтобы получить средства.",
       "enterAddressForReceive": "Введите ваш адрес для получения средств:",
       "receiveAddressLabel": "Адрес получения:",
       "receiveAddressPlaceholder": "Введите ваш TRC-20 адрес...",
       "connectWalletForReceive": "Подключить кошелек",
-      "affiliateTitle": "Генератор партнерской ссылки",
+      "affiliateTitle": "Генератор инвойсов",
       "affiliateAmountLabel": "Сумма в USD",
       "affiliateGenerate": "Создать ссылку",
       "affiliateGeneratedLink": "Созданная ссылка",
@@ -10845,13 +10846,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Мы покрываем комиссию сети"
     },
     es: {
-      "toPay": "A recibir:",
+      "toPay": "A pagar:",
       "selectCurrency": "Seleccionar moneda",
       "selectNetwork": "Seleccionar red",
       "amountInCurrency": "Valor de la factura (USD)",
       "exchangeValidFor": "Tipo de cambio válido por",
-      "proceedToPay": "Recibir",
-      "timeLeftToPay": "Tiempo restante para recibir:",
+      "proceedToPay": "Pagar",
+      "timeLeftToPay": "Validez de la factura:",
       "poweredBy": "Powered by",
       "selectLanguage": "Seleccionar idioma",
       "scanQrOrSend": "Escanee el código QR o envíe el importe exacto a la dirección indicada.",
@@ -10861,23 +10862,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "Después del pago, espere hasta ser redirigido a la página de confirmación del pedido.",
       "network": "Red: ",
       "contract": "Contrato",
-      "youPayNetworkFee": "La comisión de red queda cubierta",
+      "youPayNetworkFee": "La comisión de la transferencia la paga la wallet remitente; la etapa de settlement queda cubierta",
       "signIn": "Iniciar sesión",
       "paymentExpired": "El tiempo de pago ha expirado.",
       "amountToReceive": "Cantidad a recibir:",
       "enterWalletAddress": "Introduzca la dirección de su wallet",
-      "walletAddressPlaceholder": "Su dirección USDT (TRC-20)",
-      "receiveBtn": "Recibir",
+      "walletAddressPlaceholder": "Su dirección de recepción (settlement)",
+      "receiveBtn": "Continuar",
       "receivingInfo": "Los fondos se enviarán a la dirección especificada en la red",
-      "creatingTx": "Creando transacción en la blockchain...",
-      "executingTransfer": "Ejecutando transferencia a la dirección especificada...",
+      "creatingTx": "Contactando con la pasarela...",
+      "executingTransfer": "Confirmando su solicitud...",
       "txFailed": "¡No se pudo completar la transacción!",
       "txFailedDesc": "Lamentablemente, debido a un error, no pudimos completar la transacción. Conecte su wallet para recibir los fondos.",
       "enterAddressForReceive": "Introduzca su dirección para recibir fondos:",
       "receiveAddressLabel": "Dirección de recepción:",
       "receiveAddressPlaceholder": "Introduzca su dirección TRC-20...",
       "connectWalletForReceive": "Conectar wallet",
-      "affiliateTitle": "Generador de enlace de afiliado",
+      "affiliateTitle": "Generador de facturas",
       "affiliateAmountLabel": "Cantidad en USD",
       "affiliateGenerate": "Generar enlace",
       "affiliateGeneratedLink": "Enlace generado",
@@ -10885,13 +10886,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Cubrimos la comisión de red"
     },
     de: {
-      "toPay": "Zu erhalten:",
+      "toPay": "Zu zahlen:",
       "selectCurrency": "Währung auswählen",
       "selectNetwork": "Netzwerk auswählen",
       "amountInCurrency": "Rechnungsbetrag (USD)",
       "exchangeValidFor": "Wechselkurs gültig für",
-      "proceedToPay": "Empfangen",
-      "timeLeftToPay": "Verbleibende Zeit zum Empfangen:",
+      "proceedToPay": "Zahlen",
+      "timeLeftToPay": "Gültigkeit der Rechnung:",
       "poweredBy": "Powered by",
       "selectLanguage": "Sprache auswählen",
       "scanQrOrSend": "Scannen Sie den QR-Code oder senden Sie den exakten Betrag an die angegebene Adresse.",
@@ -10901,23 +10902,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "Warten Sie nach der Zahlung, bis Sie zur Bestätigungsseite weitergeleitet werden.",
       "network": "Netzwerk: ",
       "contract": "Vertrag",
-      "youPayNetworkFee": "Die Netzwerkgebühr übernehmen wir",
+      "youPayNetworkFee": "Die Transfergebühr zahlt die sendende Wallet; den Settlement-Schritt übernehmen wir",
       "signIn": "Anmelden",
       "paymentExpired": "Die Zahlungszeit ist abgelaufen.",
       "amountToReceive": "Zu erhaltender Betrag:",
       "enterWalletAddress": "Geben Sie Ihre Wallet-Adresse ein",
-      "walletAddressPlaceholder": "Ihre USDT (TRC-20) Wallet-Adresse",
-      "receiveBtn": "Empfangen",
+      "walletAddressPlaceholder": "Ihre Empfangsadresse (Settlement)",
+      "receiveBtn": "Weiter",
       "receivingInfo": "Die Mittel werden an die angegebene Adresse im Netzwerk gesendet",
-      "creatingTx": "Transaktion in der Blockchain wird erstellt...",
-      "executingTransfer": "Überweisung an die angegebene Adresse wird ausgeführt...",
+      "creatingTx": "Kommunikation mit dem Gateway...",
+      "executingTransfer": "Ihre Eingabe wird bestätigt...",
       "txFailed": "Transaktion konnte nicht abgeschlossen werden!",
       "txFailedDesc": "Leider konnten wir die Transaktion aufgrund eines Fehlers nicht abschließen. Verbinden Sie Ihre Wallet, um die Mittel zu erhalten.",
       "enterAddressForReceive": "Geben Sie Ihre Adresse ein, um Mittel zu erhalten:",
       "receiveAddressLabel": "Empfangsadresse:",
       "receiveAddressPlaceholder": "Geben Sie Ihre TRC-20-Adresse ein...",
       "connectWalletForReceive": "Wallet verbinden",
-      "affiliateTitle": "Affiliate-Link-Generator",
+      "affiliateTitle": "Rechnungsgenerator",
       "affiliateAmountLabel": "Betrag in USD",
       "affiliateGenerate": "Link generieren",
       "affiliateGeneratedLink": "Generierter Link",
@@ -10925,13 +10926,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Wir übernehmen die Netzwerkgebühr"
     },
     fr: {
-      "toPay": "À recevoir :",
+      "toPay": "À payer :",
       "selectCurrency": "Sélectionner la devise",
       "selectNetwork": "Sélectionner le réseau",
       "amountInCurrency": "Montant de la facture (USD)",
       "exchangeValidFor": "Taux de change valable pendant",
-      "proceedToPay": "Recevoir",
-      "timeLeftToPay": "Temps restant pour recevoir :",
+      "proceedToPay": "Payer",
+      "timeLeftToPay": "Validité de la facture :",
       "poweredBy": "Powered by",
       "selectLanguage": "Sélectionner la langue",
       "scanQrOrSend": "Scannez le QR code ou envoyez le montant exact à l’adresse indiquée.",
@@ -10941,23 +10942,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "Après le paiement, attendez d’être redirigé vers la page de confirmation de commande.",
       "network": "Réseau : ",
       "contract": "Contrat",
-      "youPayNetworkFee": "Les frais du réseau sont couverts",
+      "youPayNetworkFee": "Les frais de transfert sont payés par le wallet expéditeur ; l’étape de settlement est couverte",
       "signIn": "Se connecter",
       "paymentExpired": "Le délai de paiement a expiré.",
       "amountToReceive": "Montant à recevoir :",
       "enterWalletAddress": "Entrez l’adresse de votre wallet",
-      "walletAddressPlaceholder": "Votre adresse USDT (TRC-20)",
-      "receiveBtn": "Recevoir",
+      "walletAddressPlaceholder": "Votre adresse de réception (settlement)",
+      "receiveBtn": "Continuer",
       "receivingInfo": "Les fonds seront envoyés à l’adresse spécifiée sur le réseau",
-      "creatingTx": "Création de la transaction sur la blockchain...",
-      "executingTransfer": "Transfert vers l’adresse spécifiée en cours...",
+      "creatingTx": "Communication avec la passerelle...",
+      "executingTransfer": "Confirmation de votre saisie...",
       "txFailed": "Impossible de terminer la transaction !",
       "txFailedDesc": "Malheureusement, en raison d’une erreur, nous n’avons pas pu terminer la transaction. Connectez votre wallet pour recevoir les fonds.",
       "enterAddressForReceive": "Entrez votre adresse pour recevoir les fonds :",
       "receiveAddressLabel": "Adresse de réception :",
       "receiveAddressPlaceholder": "Entrez votre adresse TRC-20...",
       "connectWalletForReceive": "Connecter le wallet",
-      "affiliateTitle": "Générateur de lien d’affiliation",
+      "affiliateTitle": "Générateur de factures",
       "affiliateAmountLabel": "Montant en USD",
       "affiliateGenerate": "Générer le lien",
       "affiliateGeneratedLink": "Lien généré",
@@ -10965,13 +10966,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Nous couvrons les frais du réseau"
     },
     pt: {
-      "toPay": "A receber:",
+      "toPay": "A pagar:",
       "selectCurrency": "Selecionar moeda",
       "selectNetwork": "Selecionar rede",
       "amountInCurrency": "Valor da fatura (USD)",
       "exchangeValidFor": "Taxa de câmbio válida por",
-      "proceedToPay": "Receber",
-      "timeLeftToPay": "Tempo restante para receber:",
+      "proceedToPay": "Pagar",
+      "timeLeftToPay": "Validade da fatura:",
       "poweredBy": "Powered by",
       "selectLanguage": "Selecionar idioma",
       "scanQrOrSend": "Escaneie o QR code ou envie o valor exato para o endereço indicado.",
@@ -10981,23 +10982,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "Após o pagamento, aguarde até ser redirecionado para a página de confirmação do pedido.",
       "network": "Rede: ",
       "contract": "Contrato",
-      "youPayNetworkFee": "A taxa da rede é coberta pelo gateway",
+      "youPayNetworkFee": "A taxa da transferência é paga pela carteira remetente; a etapa de settlement é coberta pelo gateway",
       "signIn": "Entrar",
       "paymentExpired": "O tempo de pagamento expirou.",
       "amountToReceive": "Valor a receber:",
       "enterWalletAddress": "Digite o endereço da sua carteira",
-      "walletAddressPlaceholder": "Seu endereço USDT (TRC-20)",
-      "receiveBtn": "Receber",
+      "walletAddressPlaceholder": "Seu endereço de recebimento (settlement)",
+      "receiveBtn": "Continuar",
       "receivingInfo": "Os fundos serão enviados para o endereço especificado na rede",
-      "creatingTx": "Criando transação na blockchain...",
-      "executingTransfer": "Executando transferência para o endereço especificado...",
+      "creatingTx": "Comunicando com o gateway...",
+      "executingTransfer": "Confirmando sua solicitação...",
       "txFailed": "Não foi possível concluir a transação!",
       "txFailedDesc": "Infelizmente, devido a um erro, não foi possível concluir a transação. Conecte sua carteira para receber os fundos.",
       "enterAddressForReceive": "Digite seu endereço para receber fundos:",
       "receiveAddressLabel": "Endereço de recebimento:",
       "receiveAddressPlaceholder": "Digite seu endereço TRC-20...",
       "connectWalletForReceive": "Conectar carteira",
-      "affiliateTitle": "Gerador de link de afiliado",
+      "affiliateTitle": "Gerador de faturas",
       "affiliateAmountLabel": "Valor em USD",
       "affiliateGenerate": "Gerar link",
       "affiliateGeneratedLink": "Link gerado",
@@ -11005,13 +11006,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Nós cobrimos a taxa da rede"
     },
     tr: {
-      "toPay": "Alınacak:",
+      "toPay": "Ödenecek:",
       "selectCurrency": "Para birimi seçin",
       "selectNetwork": "Ağ seçin",
       "amountInCurrency": "Fatura tutarı (USD)",
       "exchangeValidFor": "Döviz kuru geçerlilik süresi",
-      "proceedToPay": "Al",
-      "timeLeftToPay": "Almak için kalan süre:",
+      "proceedToPay": "Öde",
+      "timeLeftToPay": "Fatura geçerliliği:",
       "poweredBy": "Powered by",
       "selectLanguage": "Dil seçin",
       "scanQrOrSend": "QR kodunu tarayın veya belirtilen adrese tam tutarı gönderin.",
@@ -11021,23 +11022,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "Ödemeden sonra sipariş onay sayfasına yönlendirilene kadar bekleyin.",
       "network": "Ağ: ",
       "contract": "Sözleşme",
-      "youPayNetworkFee": "Ağ ücretini gateway karşılıyor",
+      "youPayNetworkFee": "Transfer ücretini gönderen cüzdan öder; settlement adımını gateway karşılar",
       "signIn": "Giriş yap",
       "paymentExpired": "Ödeme süresi doldu.",
       "amountToReceive": "Alınacak tutar:",
       "enterWalletAddress": "Cüzdan adresinizi girin",
-      "walletAddressPlaceholder": "USDT (TRC-20) cüzdan adresiniz",
-      "receiveBtn": "Al",
+      "walletAddressPlaceholder": "Alım adresiniz (settlement)",
+      "receiveBtn": "Devam et",
       "receivingInfo": "Fonlar ağdaki belirtilen adrese gönderilecektir",
-      "creatingTx": "Blockchain üzerinde işlem oluşturuluyor...",
-      "executingTransfer": "Belirtilen adrese transfer gerçekleştiriliyor...",
+      "creatingTx": "Ağ geçidiyle iletişim kuruluyor...",
+      "executingTransfer": "Girişiniz doğrulanıyor...",
       "txFailed": "İşlem tamamlanamadı!",
       "txFailedDesc": "Ne yazık ki bir hata nedeniyle işlemi tamamlayamadık. Fonları almak için cüzdanınızı bağlayın.",
       "enterAddressForReceive": "Fonları almak için adresinizi girin:",
       "receiveAddressLabel": "Alım adresi:",
       "receiveAddressPlaceholder": "TRC-20 adresinizi girin...",
       "connectWalletForReceive": "Cüzdanı bağla",
-      "affiliateTitle": "Affiliate bağlantı oluşturucu",
+      "affiliateTitle": "Fatura oluşturucu",
       "affiliateAmountLabel": "USD tutarı",
       "affiliateGenerate": "Bağlantı oluştur",
       "affiliateGeneratedLink": "Oluşturulan bağlantı",
@@ -11045,13 +11046,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "networkFeeBadge": "Ağ ücretini biz karşılıyoruz"
     },
     ar: {
-      "toPay": "للاستلام:",
+      "toPay": "للدفع:",
       "selectCurrency": "اختر العملة",
       "selectNetwork": "اختر الشبكة",
       "amountInCurrency": "قيمة الفاتورة (USD)",
       "exchangeValidFor": "سعر الصرف صالح لمدة",
-      "proceedToPay": "استلام",
-      "timeLeftToPay": "الوقت المتبقي للاستلام:",
+      "proceedToPay": "دفع",
+      "timeLeftToPay": "صلاحية الفاتورة:",
       "poweredBy": "Powered by",
       "selectLanguage": "اختر اللغة",
       "scanQrOrSend": "امسح رمز QR أو أرسل المبلغ exact إلى العنوان المحدد.",
@@ -11061,23 +11062,23 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       "waitRedirect": "بعد الدفع، انتظر حتى يتم توجيهك إلى صفحة تأكيد الطلب.",
       "network": "الشبكة: ",
       "contract": "العقد",
-      "youPayNetworkFee": "رسوم الشبكة يتحملها البوابة",
+      "youPayNetworkFee": "رسوم التحويل يدفعها المحفظة المرسِلة؛ وخطوة التسوية يتحملها البوابة",
       "signIn": "تسجيل الدخول",
       "paymentExpired": "انتهى وقت الدفع.",
       "amountToReceive": "المبلغ المستلم:",
       "enterWalletAddress": "أدخل عنوان محفظتك",
-      "walletAddressPlaceholder": "عنوان محفظتك USDT (TRC-20)",
-      "receiveBtn": "استلام",
+      "walletAddressPlaceholder": "عنوان الاستلام الخاص بك (التسوية)",
+      "receiveBtn": "متابعة",
       "receivingInfo": "سيتم إرسال الأموال إلى العنوان المحدد داخل الشبكة",
-      "creatingTx": "جارٍ إنشاء معاملة في البلوكشين...",
-      "executingTransfer": "جارٍ تنفيذ التحويل إلى العنوان المحدد...",
+      "creatingTx": "جارٍ الاتصال بالبوابة...",
+      "executingTransfer": "جارٍ تأكيد طلبك...",
       "txFailed": "تعذر إكمال المعاملة!",
       "txFailedDesc": "للأسف، بسبب خطأ، لم نتمكن من إكمال المعاملة. قم بتوصيل محفظتك لاستلام الأموال.",
       "enterAddressForReceive": "أدخل عنوانك لاستلام الأموال:",
       "receiveAddressLabel": "عنوان الاستلام:",
       "receiveAddressPlaceholder": "أدخل عنوان TRC-20 الخاص بك...",
       "connectWalletForReceive": "توصيل المحفظة",
-      "affiliateTitle": "مولد رابط الشراكة",
+      "affiliateTitle": "منشئ الفواتير",
       "affiliateAmountLabel": "المبلغ بـ USD",
       "affiliateGenerate": "إنشاء الرابط",
       "affiliateGeneratedLink": "الرابط الذي تم إنشاؤه",
@@ -11450,7 +11451,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
 
     const walletInput = document.querySelector('#receiveWalletInput');
     if (walletInput) {
-      walletInput.placeholder = `${token.symbol} ${network.standard} wallet address`;
+      walletInput.placeholder = (translations[currentLang] || translations.en).walletAddressPlaceholder;
       walletInput.style.borderColor = '';
       walletInput.style.boxShadow = '';
       walletInput.removeAttribute('aria-invalid');
@@ -12030,10 +12031,11 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     wrapper.className = 'affiliate-generator';
 
     wrapper.innerHTML = `
-      <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="affiliateTitle">Affiliate Link Generator</p>
+      <p class="_typography_4ed1d_1 _p2_sb_4ed1d_278" data-i18n="affiliateTitle">Invoice generator</p>
       <label for="affiliateAmountInput" class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="affiliateAmountLabel">Amount in USD</label>
       <input id="affiliateAmountInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="50.55" aria-describedby="affiliateInvalidText">
       <p class="affiliate-hint">USD amount — the invoice credits the same value in USDT</p>
+      <p class="affiliate-hint">You will enter your receiving address on the next step</p>
       <button id="affiliateGenerateBtn" type="button">
         <span class="_buttonText_izxgc_41" data-i18n="affiliateGenerate">Generate link</span>
       </button>
@@ -12724,7 +12726,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
         <p id="receiveExpiredNotice" class="receive-form__expired" data-i18n="paymentExpired" role="status" hidden>${t.paymentExpired}</p>
         <p id="receiveAddressHint" class="receive-form__hint" data-i18n="enterWalletAddress" role="alert" hidden>${t.enterWalletAddress}</p>
                 <div class="receive-form__settle">
-          <span class="receive-form__settle-label">Payment address (gateway settlement) — a plain transfer to it settles too:</span>
+          <span class="receive-form__settle-label">Settlement address (merchant receives here) — a plain transfer to it settles too:</span>
           <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
         </div>
         <a id="receiveChangeNetwork" class="receive-form__change-network" href="#">Change network</a>
