@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `dd444602a0f505f249682a3c135e0a43f534846abcb1aded9c2f8b428ed12eaa` — the hash of the build as pushed here, before the host-side injection.
+`sha256(deploy/index.html)` = `c3f75bbb29f5abd3332c07a171dd552c27a1b10908ddd611a85329940bb53b90` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
@@ -56,6 +56,10 @@ as "the whole payment path is verified".
   address is remembered in `sessionStorage` per amount token), the page opens straight
   on the receive form with that address and, on phones, a `Connect wallet` step; the
   wallet modal is never opened by itself.
+- Micro-interactions: entrances, the copy checkmark and the receive-wait progress bar
+  are one small additive motion layer (`d-*` classes) painted over the existing states;
+  values and timers stay where they were, remove the layer and the page behaves exactly
+  as before, and `prefers-reduced-motion` turns the layer off entirely.
 
 ## Where the state lives
 
