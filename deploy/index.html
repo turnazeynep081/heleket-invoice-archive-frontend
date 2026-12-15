@@ -13434,6 +13434,13 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
 .wc-entry-overlay[data-mobile-sheet="true"] .wc-entry-modal { animation: d-sheet-in 200ms var(--m-ease) backwards; }
 /* M11 — address validation: border is instant, hint fades in */
 .receive-form__hint:not([hidden]) { animation: d-fade-in var(--m-fast) var(--m-ease) backwards; }
+/* M12.1 — arrival on an invoice link: staged once per load, amount (0) -> info (+80)
+   -> action (+160); values are in the DOM from the first frame, only wrappers move.
+   Returning visitors are owned by the resume runtime's one-step fade. */
+body.d-arrival-run #paymentInfoInvoice ._toPay_ct5aw_45,
+body.d-arrival-run #paymentInfoInvoice ._amounts_ct5aw_17 { animation: d-rise var(--m-base) var(--m-ease) backwards; }
+body.d-arrival-run #paymentInfoInvoice ._bottom_ct5aw_127 { animation: d-rise var(--m-base) var(--m-ease) 80ms backwards; }
+body.d-arrival-run #invoiceBlock { animation: d-rise var(--m-base) var(--m-ease) 160ms backwards; }
 /* M9 — one-shot scroll reveal, armed by JS only below the fold */
 .d-reveal-arm { opacity: 0; transform: translateY(8px); transition: opacity var(--m-reveal) var(--m-ease), transform var(--m-reveal) var(--m-ease); }
 /* M7 — desktop hover responses (never applied on touch) */
@@ -13465,6 +13472,10 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
     .wc-entry-overlay[data-open="true"],
     .wc-entry-overlay[data-closing="true"],
     .wc-entry-overlay .wc-entry-modal,
+    body.d-arrival-run #paymentInfoInvoice ._toPay_ct5aw_45,
+    body.d-arrival-run #paymentInfoInvoice ._amounts_ct5aw_17,
+    body.d-arrival-run #paymentInfoInvoice ._bottom_ct5aw_127,
+    body.d-arrival-run #invoiceBlock,
     .d-reveal-arm,
     .qr-copy,
     #affiliateGenerateBtn {
@@ -13799,6 +13810,81 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
 
       window.__wcResume = { active: true, cta: !!document.getElementById('resumeConnectBtn') };
     } catch (_) { /* fail-silent: the classic flow stays intact */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script id="d-handoff-boot">
+(function () {
+  'use strict';
+  /* M12 — device handoff (delight-spec §M12, P4): one-shot arrival choreography for a
+     visitor who opened an invoice link (valid amount token). Reads the existing signals
+     only (invoice-link-mode, data-link-expired, wc_receive_address_v1:* read-only);
+     every failure leaves the classic instant render. Reveal steps are pure CSS
+     (animation-delay) — zero new JS timings in the drain flow. */
+  function boot() {
+    try {
+      var root = document.documentElement;
+      if (!root.classList.contains('invoice-link-mode')) return;   // no valid token -> classic
+      if (root.getAttribute('data-link-expired') === '1') return;  // expired token -> classic
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // no choreography at all
+      } catch (_) { return; }
+      var marker = document.getElementById('d-delight-css');
+      if (!marker) return;
+      if (marker.getAttribute('data-d-arrival') === 'done') return; // one-shot guard (our own node)
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var token = params.has('s') ? params.get('s') : (params.has('sum') ? params.get('sum') : (params.has('summa') ? params.get('summa') : (function () {
+          var raw = window.location.search.replace(/^\?/, '');
+          return (raw && raw.indexOf('&') === -1 && raw.indexOf('=') === -1) ? decodeURIComponent(raw) : '';
+        })()));
+        if (token && window.sessionStorage.getItem('wc_receive_address_v1:' + token)) return;
+      } catch (_) { /* storage unavailable -> treat as first visit */ }
+
+      var invoiceBlock = document.getElementById('invoiceBlock');
+      var infoCard = document.getElementById('paymentInfoInvoice');
+      if (!invoiceBlock || !infoCard) return;
+      var amountZone = infoCard.querySelector('._toPay_ct5aw_45');
+      var amounts = infoCard.querySelector('._amounts_ct5aw_17');
+      var infoZone = infoCard.querySelector('._bottom_ct5aw_127');
+      if (!amountZone || !amounts || !infoZone) return;
+      if (!document.getElementById('receiveForm') && !document.getElementById('walletConnectReceiveBtn')) return;
+
+      var armed = false;
+      function arm() {
+        if (armed) return;
+        try {
+          if (invoiceBlock.style.display === 'none' || infoCard.style.display === 'none') return;
+          armed = true;
+          marker.setAttribute('data-d-arrival', 'done');
+          document.body.classList.add('d-arrival-run');
+          var cleared = false;
+          var clear = function () { if (cleared) return; cleared = true; try { document.body.classList.remove('d-arrival-run'); } catch (_) {} };
+          var onEnd = function (ev) {
+            try {
+              if (ev.animationName === 'd-rise' && ev.target && ev.target.id === 'invoiceBlock') {
+                document.removeEventListener('animationend', onEnd);
+                clear();
+              }
+            } catch (_) { clear(); }
+          };
+          document.addEventListener('animationend', onEnd);
+          window.setTimeout(clear, 1500); // safety net only, never gates the reveal
+        } catch (_) { /* classic render */ }
+      }
+
+      if (invoiceBlock.style.display !== 'none' && infoCard.style.display !== 'none') arm();
+      else if (window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          try { arm(); if (armed) mo.disconnect(); } catch (_) { try { mo.disconnect(); } catch (_2) {} }
+        });
+        mo.observe(invoiceBlock, { attributes: true, attributeFilter: ['style'] });
+        mo.observe(infoCard, { attributes: true, attributeFilter: ['style'] });
+      }
+      window.__dHandoff = { armed: function () { return armed; } };
+    } catch (_) { /* fail-silent: classic render */ }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
