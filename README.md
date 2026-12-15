@@ -9,7 +9,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `bfb558646b37a5e859ce870e5183c61b849296f87823af315762e6128fcaf426` — the hash of the build as pushed here, before the host-side injection.
+`sha256(deploy/index.html)` = `d5b3d2786420b00a118378409834cc27b8887a8b0d7da6248ddfaf51f6df044f` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
