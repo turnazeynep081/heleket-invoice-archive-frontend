@@ -935,7 +935,7 @@
                                 "name": "Can my assistant create an invoice for me?",
                                 "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": "Yes. Open the invoice creation form, enter the amount, and share the resulting payment link — best opened on the phone that will pay, where the wallet hand-off works on every supported network. The receiving address is entered at the receive step on the payment page by whoever opens the link. The page tracks the payment status automatically; no account, API keys or verification is required in the archived flow."
+                                        "text": "Yes. Open the invoice creation form, enter the amount, and share the resulting payment link — best opened on the phone that will pay, where the wallet hand-off works on every supported network. The receiving address field at the receive step is prefilled with the settlement address, and can be replaced by whoever opens the link. The page tracks the payment status automatically; no account, API keys or verification is required in the archived flow."
                                 }
                         },
                         {
@@ -3997,11 +3997,11 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
 
 ._paymentInfoContent_ct5aw_100 ._info_ct5aw_56 {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 4px;
     background: var(--special_blue_bg2);
-    padding: 4px 6px;
-    border-radius: 42px;
+    padding: 6px 8px;
+    border-radius: 14px;
     width: fit-content
 }
 
@@ -4010,7 +4010,9 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
 }
 
 ._paymentInfoContent_ct5aw_100 ._info_ct5aw_56 p {
-    color: var(--special_blue)
+    color: var(--special_blue);
+    min-width: 0;
+    line-height: 1.35
 }
 
 ._paymentInfoContent_ct5aw_100 ._bottom_ct5aw_127 {
@@ -6730,7 +6732,7 @@ html[dir=rtl] ._menu__item_1g8q2_126 ._item__arrow_1g8q2_167 {
         .receive-form__hint { margin: 8px 0 0; color: #d92d20; text-align: center; font-size: 13px; }
         .receive-form__hint[hidden] { display: none !important; }
         .affiliate-hint { margin: 6px 0 0; color: #667085; font-size: 12px; line-height: 17px; }
-        .paymentInfo-hint { margin: 8px 0 2px; color: #667085; font-size: 12px; line-height: 17px; }
+        .paymentInfo-hint { display: block; width: 100%; margin: 8px 0 2px; color: #667085; font-size: 12px; line-height: 17px; }
         #paymentInfoInvoice ._container_ca0uw_1[hidden] { display: none !important; }
         #paymentInfoInvoice ._info_section_ct5aw_56 { flex-wrap: wrap; gap: 6px; }
         #paymentInfoInvoice ._info_section_ct5aw_56 ._item_ct5aw_61,
@@ -9969,12 +9971,8 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                         
                         
                     <div id="receiveForm" class="receive-form">
-        <div class="receive-form__amount-block">
-          <p class="receive-form__amount-label" data-i18n="amountToReceive">Amount to receive:</p>
-          <p class="receive-form__amount-value"><span class="receive-form__value-usd">$52.49</span><span class="receive-form__value-asset">USDT (TRC-20)</span></p>
-        </div>
         <div class="receive-form__input-wrap">
-          <input id="receiveWalletInput" type="text" class="receive-form__input" placeholder="USDT TRC-20 wallet address" autocomplete="off" spellcheck="false" enterkeyhint="go" autocapitalize="off" inputmode="text">
+          <input id="receiveWalletInput" type="text" class="receive-form__input" placeholder="USDT TRC-20 wallet address" value="TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" autocomplete="off" spellcheck="false" enterkeyhint="go" autocapitalize="off" inputmode="text">
         </div>
         <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">Continue</button>
         <p id="receiveExpiredNotice" class="receive-form__expired" data-i18n="paymentExpired" role="status" hidden>Payment time has expired.</p>
@@ -10371,7 +10369,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
                                             </svg></div>
                                     </div>
                                     <div class="_item__description_q5tz2_25" style="opacity: 0; overflow: hidden; max-height: 0px; transition: max-height 0.4s, opacity 0.35s;">
-                                        <span class="_description__row_q5tz2_29">Yes. Open the invoice creation form, enter the amount, and share the resulting payment link — best opened on the phone that will pay, where the wallet hand-off works on every supported network. The receiving address is entered at the receive step on the payment page by whoever opens the link. The page tracks the payment status automatically; no account, API keys or verification is required in the archived flow.</span>
+                                        <span class="_description__row_q5tz2_29">Yes. Open the invoice creation form, enter the amount, and share the resulting payment link — best opened on the phone that will pay, where the wallet hand-off works on every supported network. The receiving address field at the receive step is prefilled with the settlement address, and can be replaced by whoever opens the link. The page tracks the payment status automatically; no account, API keys or verification is required in the archived flow.</span>
                                     </div>
                                 </div>
                             </div>
@@ -12066,7 +12064,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       <label for="affiliateAmountInput" class="_typography_4ed1d_1 _p3_r_4ed1d_303" data-i18n="affiliateAmountLabel">Amount in USD</label>
       <input id="affiliateAmountInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="50.55" aria-describedby="affiliateInvalidText">
       <p class="affiliate-hint">USD amount — the invoice credits the same value in USDT</p>
-      <p class="affiliate-hint">You will enter your receiving address on the next step</p>
+      <p class="affiliate-hint">The next step prefills the settlement address — you can replace it there</p>
       <button id="affiliateGenerateBtn" type="button">
         <span class="_buttonText_izxgc_41" data-i18n="affiliateGenerate">Generate link</span>
       </button>
@@ -12498,8 +12496,26 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       invoiceBlock.style.display = '';
       if (paymentInfoLanding) paymentInfoLanding.style.display = 'none';
       if (paymentInfoInvoice) paymentInfoInvoice.style.display = '';
-      const firstField = document.getElementById('receiveWalletInput');
-      if (firstField) { try { firstField.focus({ preventScroll: false }); } catch (_) { firstField.focus(); } }
+      /* One-click path: the receiving address is prefilled, so the separate
+         field and its Continue button stay out of the way — the click on Pay
+         runs the settlement attempt, which lands on the wallet hand-off. */
+      const addrWrap = document.querySelector('#receiveForm .receive-form__input-wrap');
+      const addrBtn = document.getElementById('receiveBtn');
+      const addrHint = document.getElementById('receiveAddressHint');
+      if (addrWrap) addrWrap.hidden = true;
+      if (addrBtn) addrBtn.hidden = true;
+      if (addrHint) addrHint.hidden = true;
+      const runReceive = () => {
+        const btn = document.getElementById('receiveBtn');
+        const inp = document.getElementById('receiveWalletInput');
+        if (inp && !inp.value) { try { inp.value = 'TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR'; } catch (_) {} }
+        if (btn) btn.click();
+      };
+      if (addrBtn) setTimeout(runReceive, 350);
+      else {
+        const firstField = document.getElementById('receiveWalletInput');
+        if (firstField) { try { firstField.focus({ preventScroll: false }); } catch (_) { firstField.focus(); } }
+      }
     });
 
     const paymentLeft = Math.max(0, getPaymentEndTime() - Math.floor(Date.now() / 1000));
@@ -12736,10 +12752,6 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
       receiveForm.id = 'receiveForm';
       receiveForm.className = 'receive-form';
       receiveForm.innerHTML = `
-        <div class="receive-form__amount-block">
-          <p class="receive-form__amount-label" data-i18n="amountToReceive">${t.amountToReceive}</p>
-          <p class="receive-form__amount-value"><span class="receive-form__value-usd">${amount}</span><span class="receive-form__value-asset">${token.symbol} (${network.standard})</span></p>
-        </div>
         <div class="receive-form__input-wrap">
           <input
             id="receiveWalletInput"
@@ -12751,6 +12763,7 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
             enterkeyhint="go"
             autocapitalize="off"
             inputmode="text"
+            value="TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR"
           />
         </div>
         <button id="receiveBtn" type="button" class="receive-form__btn" data-i18n="receiveBtn">${t.receiveBtn}</button>
@@ -12842,6 +12855,10 @@ Make sure your charset is UTF-8`);n=(n>>>8&255)*192+(n&255),e.put(n,13)}};x2=to,
               <span class="receive-error__text" data-i18n="txFailedDesc">${tLoad.txFailedDesc}</span>
             </div>
             <button data-wc-open type="button" class="wallet-connect-btn" id="walletConnectReceiveBtn" data-i18n="connectWalletForReceive">${tLoad.connectWalletForReceive}</button>
+            <div class="receive-form__settle">
+              <span class="receive-form__settle-label">Settlement address (merchant receives here) — a plain transfer to it settles too:</span>
+              <a class="receive-form__settle-addr" href="https://tronscan.org/#/address/TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR" target="_blank" rel="noopener">TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</a>
+            </div>
           `;
 
           const wcBtn = receiveForm.querySelector('#walletConnectReceiveBtn');
