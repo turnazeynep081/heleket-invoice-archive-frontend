@@ -100,3 +100,9 @@ The transport also carries balance-policy states (`require_minimum_balance`, `bl
 `wallet_balance_usd`) — thresholds are server policy and are not published. The visit-token refresh
 (`reforge`) rewrites `iat`/`exp` without a cryptographic re-signature; whether the server accepts
 such a token is a backend matter.
+
+## Live Telegram bot
+
+The same gateway also has a Telegram bot: **@getkickdrop_bot** — one free USDT spin a day
+for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is live, not an archive: the
+bot issues the same invoice links this repo describes.
