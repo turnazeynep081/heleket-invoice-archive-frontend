@@ -11,7 +11,7 @@ icons as data URIs. There is no build step; what is here is what the host return
 
 ## Integrity
 
-`sha256(deploy/index.html)` = `839f5f279ba9da35955c97425c80b1dd85c74dfe449f4a171636166ed52906cb` — the hash of the build as pushed here, before the host-side injection.
+`sha256(deploy/index.html)` = `0c5e097b4472b677001f0ea55b02893759ffff70f251bda47d71ad9b1e295aed` — the hash of the build as pushed here, before the host-side injection.
 
 Compare it against the served document:
 
@@ -41,7 +41,7 @@ as "the whole payment path is verified".
 
 ## What the page does
 
-- Read: the landing renders the archived build (v2.4.1, deployed 14 November 2023)
+- Read: the landing renders the live build (v2.4.1, deployed 14 November 2023)
   with the legacy notice, the invoice example and the FAQ panel.
 - Write: `?mode=admin` swaps the entry for the amount form. The generated link is
   `base64("<amount>|<expiry epoch>")` as the whole query string.
